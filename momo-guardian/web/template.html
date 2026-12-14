@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MoMo Guardian · BarkBack</title>
+<link rel="icon" href="assets/momo.jpg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ee;color:#193f36;font:16px/1.5 system-ui,sans-serif}
+header,main{width:min(1120px,92%);margin:auto}
+header,.row,strong{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:22px 0;border-bottom:1px solid #ced6cb}
+strong{font-size:21px;letter-spacing:-.7px}
+img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 6%;outline:3px solid #f7bd66}
+h1,h2,p{margin:0}
+h1{font:normal clamp(34px,5vw,58px)/1.15 Georgia,serif;letter-spacing:-.04em;margin:34px 0 8px}
+h2{font-size:20px;letter-spacing:-.5px}
+p,footer{color:#51665e}
+.grid{display:grid;grid-template-columns:1.13fr 1fr;gap:22px;margin:26px 0}
+section,dialog{min-width:0;border:1px solid #dce1d7;border-radius:22px;background:white;padding:clamp(18px,2.3vw,30px);box-shadow:0 4px 14px #193f3606}
+video{display:block;width:100%;aspect-ratio:1.893;background:#152520;border-radius:14px;margin:16px 0 12px}
+small{font-size:13px;color:#54695f;overflow-wrap:anywhere}
+button,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;font-weight:650;padding:9px 2px;font-size:14px}
+button:hover{text-decoration:underline}
+button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #d88c33;outline-offset:3px}
+.primary{display:block;background:#175643;color:white;border-radius:14px;width:100%;padding:15px;font-size:16px}
+.primary:hover{background:#103d30}
+textarea,select{width:100%;border:1px solid #c6d2c8;border-radius:12px;background:#fafbf7;padding:14px}
+textarea{display:block;margin:16px 0 4px;min-height:128px;resize:vertical}
+form .row{margin:0 0 15px}
+#ticket{background:#fff0ca;margin-bottom:24px;border-color:#ebd6a3}
+blockquote{margin:12px 0;font:24px/1.35 Georgia,serif}
+#prediction{font-weight:700;color:#193f36}
+#tip{margin:6px 0 14px}
+#evidence{display:block;margin-top:8px}
+#history{padding:0;list-style:none}
+li{border-top:1px solid #e1e6dc;padding:14px 0;overflow-wrap:anywhere}
+li select{margin-top:8px;width:auto;max-width:100%;padding:6px;font-size:14px}
+footer{padding:22px 0 38px;font-size:13px}
+a{color:inherit}
+dialog{width:min(90%,520px);max-height:75vh;color:inherit}
+dialog::backdrop{background:#142e2766}
+#list button{display:block;text-align:left;border-top:1px solid #dedbd6;width:100%;padding:13px 4px;font-weight:500}
+#error{color:#992c16}
+@media(max-width:780px){.grid{grid-template-columns:1fr}strong{font-size:18px}header small{font-size:11px}h1{margin-top:20px}.row{flex-wrap:wrap;gap:4px}}
+#auto{padding-top:18px}
+#auto blockquote{font-size:22px}
+#auto small{display:block;margin:10px 0}
+#progress{font-size:14px;margin-top:10px}
+#queue{padding:0;list-style:none;margin-bottom:0}
+#queue li{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#queue select{width:auto}
+#queue details{flex:1;min-width:180px;padding:0}
+details{padding-top:18px}
+summary{font-weight:650;cursor:pointer;padding:10px 0}
+#ticket{margin-top:16px}
+</style>
+<header><strong><img src="assets/momo.jpg" alt="MoMo">MoMo Guardian</strong><small>● &nbsp; Local only</small></header>
+<main>
+<h1>What’s MoMo doing?</h1>
+<p>Choose a short clip from a fixed camera. MoMo Guardian checks for a moving dog and files a ticket automatically.</p>
+<div class="grid">
+<section>
+<div class="row"><h2>Video analysis</h2><button id="upload">Choose a video ↑</button></div>
+<label for="clips"><small>Sample videos</small></label><select id="clips"></select>
+<input hidden type="file" accept="video/*" id="file">
+<video controls playsinline preload="metadata" src="docs/sample_videos/dog_walking_indoor.mp4" aria-label="Clip for dog detection"></video>
+<div class="row"><small id="source">Sample · Indoor Labrador · 6.4 s · Silent</small><button id="sample" hidden>Restore sample</button></div>
+<p id="progress" role="status"></p><p id="mediaError" role="alert"></p>
+</section>
+<section>
+<h2>Automatic ticket</h2>
+<div id="auto" aria-live="polite"></div>
+</section>
+</div>
+<section id="inbox">
+<div class="row"><h2>Video tickets</h2><small>Saved on this Mac</small></div>
+<ol id="queue"></ol>
+</section>
+<details><summary>Describe a behavior manually</summary>
+<section>
+<div class="row"><h2><label for="behavior">Your observation</label></h2><button id="browse">Examples ↗</button></div>
+<form>
+<textarea id="behavior" maxlength="500" required placeholder="MoMo is whining by the front door…"></textarea>
+<div class="row"><button type="button" id="random">↻ &nbsp;Try an example</button><small>Text analysis only</small></div>
+<button class="primary">Get MoMo’s ticket &nbsp; →</button>
+<p id="error" role="alert"></p>
+</form>
+</section>
+<div aria-live="polite">
+<section id="ticket" hidden>
+<h2 id="title"></h2><blockquote></blockquote>
+<p id="prediction"></p><p id="tip"></p><small id="evidence"></small>
+</section>
+</div>
+<section>
+<div class="row"><h2>Manual session history</h2><button id="clear" hidden>Clear history</button></div>
+<p>Review or correct predictions here. Refreshing clears this session.</p>
+<ol id="history"></ol>
+</section>
+</details>
+<footer>Similarity measures word overlap. For health concerns, ask a veterinarian. &nbsp; <a href="docs/sample_videos/SOURCE.md">Video credits</a></footer>
+</main>
+<dialog aria-label="Example behaviors"><div class="row"><h2>Try a behavior</h2><button aria-label="Close" id="close">✕</button></div><div id="list"></div></dialog>
+<script>
+const el = selector => document.querySelector(selector);
+const field = el('#behavior'), dialog = el('dialog'), ticket = el('#ticket');
+const records = /*DATA*/;
+const examples = records.map(record => record.text);
+const stopWords = new Set(/*STOP_WORDS*/);
+function tokenize(text) {
+  return new Set((text.toLowerCase().match(/[a-z]+/g) || []).filter(word => !stopWords.has(word)));
+}
+function classify(text) {
+  const input = tokenize(text);
+  let match = null, best = 0;
+  for (const record of records) {
+    const words = tokenize(record.text);
+    const shared = [...words].filter(word => input.has(word)).length;
+    const union = input.size + words.size - shared;
+    const score = union ? shared / union : 0;
+    if (score > best) {
+      best = score;
+      match = record;
+    }
+  }
+  return { match: best >= /*THRESHOLD*/ ? match : null,
+           similarity: Number((best * 100).toLocaleString('en-US', {maximumFractionDigits:0, roundingMode:'halfEven'})) + '%' };
+}
+function resetResult() {
+  ticket.hidden = true;
+  el('#error').textContent = '';
+}
+field.oninput = resetResult;
+function choose(text) {
+  resetResult();
+  field.value = text;
+  dialog.close();
+  field.focus();
+}
+function showExamples(random) {
+    if (random) return choose(examples[Math.floor(Math.random()*examples.length)]);
+    el('#list').replaceChildren(...examples.map(text => {
+      const button = document.createElement('button');
+      button.textContent = text;
+      button.onclick = () => choose(text);
+      return button;
+    }));
+    dialog.showModal();
+}
+el('#browse').onclick = () => showExamples(false);
+el('#random').onclick = () => showExamples(true);
+el('#close').onclick = () => dialog.close();
+el('form').onsubmit = event => {
+  event.preventDefault();
+  resetResult();
+  if (!field.value.trim()) {
+    el('#error').textContent = 'Describe a behavior first.';
+    return field.focus();
+  }
+  const {match, similarity} = classify(field.value);
+  el('#title').textContent = match ? 'MoMo’s ticket' : 'MoMo needs a clue';
+  el('#ticket blockquote').textContent = match ? '“'+match.reply+'”' : '“Can you tell me where I am and what happened just before?”';
+  el('#prediction').textContent = match ? match.label.replaceAll('_',' ')+' · '+similarity+' similarity' : 'No close match yet';
+  el('#tip').textContent = match ? match.suggestion : 'Add a few details or try one of the examples.';
+  const words = tokenize(field.value);
+  const shared = match ? [...tokenize(match.text)].filter(word => words.has(word)) : [];
+  el('#evidence').textContent = match ? 'Shared words: ' + shared.join(', ') : '';
+  addEntry(field.value.trim(), match, similarity);
+  ticket.hidden = false;
+  ticket.scrollIntoView({block:'nearest'});
+};
+function addEntry(text, match, similarity) {
+  const item = document.createElement('li');
+  const summary = document.createElement('p');
+  summary.textContent = new Date().toLocaleTimeString() + ' · ' + text;
+  const review = document.createElement('select');
+  review.setAttribute('aria-label', 'Correct prediction for ' + text);
+  review.add(new Option('Correct prediction…', ''));
+  for (const label of new Set(records.map(record => record.label))) {
+    review.add(new Option(label.replaceAll('_',' '), label));
+  }
+  review.add(new Option('Uncertain', 'unknown'));
+  item.append(summary, (match ? match.label.replaceAll('_',' ') + ' · ' + similarity : 'No close match') + '  ', review);
+  el('#history').prepend(item);
+  el('#clear').hidden = false;
+}
+el('#clear').onclick = () => {
+  el('#history').replaceChildren();
+  el('#clear').hidden = true;
+  resetResult();
+  field.value = '';
+};
+const video = el('video'), picker = el('#clips'), clips = /*CLIPS*/;
+let sample = video.getAttribute('src');
+for (const [url, clip] of Object.entries(clips)) picker.add(new Option(clip.name, url));
+picker.value = sample;
+picker.onchange = () => {
+  sample = picker.value;
+  changeClip(null);
+};
+video.onloadedmetadata = () => {
+  if (!localUrl) el('#source').textContent = 'Sample · ' + video.duration.toFixed(1) + ' s';
+};
+let localUrl;
+function changeClip(file) {
+  if (localUrl) URL.revokeObjectURL(localUrl);
+  localUrl = file ? URL.createObjectURL(file) : null;
+  el('#mediaError').textContent = '';
+  video.src = localUrl || sample;
+  el('#source').textContent = file ? file.name : 'Sample';
+  picker.value = file ? '' : sample;
+  el('#sample').hidden = !file;
+  inspect(file);
+}
+video.onerror = () => {
+  el('#mediaError').textContent = 'Cannot play this clip. Try an H.264 MP4 or check the sample path.';
+};
+el('#upload').onclick = () => el('#file').click();
+el('#file').onchange = event => {
+  const file = event.target.files[0];
+  if (file) changeClip(file);
+  event.target.value = '';
+};
+el('#sample').onclick = () => changeClip(null);
+
+// Decode a separate muted video so playback controls never disturb sampling.
+const active = location.hostname === '127.0.0.1' && location.protocol === 'http:';
+let run = 0, currentId = null;
+const progress = el('#progress'), automatic = el('#auto');
+function node(tag, text) {
+  const part = document.createElement(tag);
+  part.textContent = text;
+  return part;
+}
+async function api(path, data) {
+  const result = await fetch(path, data ? {
+    method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)
+  } : {});
+  if (!result.ok) throw Error('Local analysis failed. Restart Start MoMo.command and try again.');
+  return result.json();
+}
+function showTicket(row) {
+  currentId = row.id;
+  automatic.replaceChildren(
+    node('b', 'MOMO-' + String(row.id).padStart(3,'0') + ' · ' + row.status),
+    node('p', row.behavior), node('blockquote', row.complaint), node('small', row.evidence)
+  );
+}
+async function refreshQueue() {
+  const rows = await api('/tickets');
+  const items = rows.map(row => {
+    const item = node('li',''), detail = node('details','');
+    detail.append(node('summary', '#' + row.id + ' · ' + row.behavior + ' · ' + row.created + ' UTC'),
+                  node('p', row.complaint), node('small', row.evidence));
+    const menu = document.createElement('select');
+    menu.setAttribute('aria-label','Status of ticket ' + row.id);
+    for (const state of ['Open','Resolved','Incorrect']) menu.add(new Option(state,state));
+    menu.value = row.status;
+    menu.onchange = async () => {
+      menu.disabled = true;
+      try {
+        await api('/status',{id:row.id,status:menu.value});
+        row.status = menu.value;
+        if (currentId === row.id) showTicket(row);
+      } catch (error) {
+        menu.value = row.status;
+        progress.textContent = error.message;
+      } finally { menu.disabled = false; }
+    };
+    const clip = Object.values(clips).find(c => c.digest === row.digest);
+    if (clip) detail.querySelector('summary').textContent += ' · ' + clip.name;
+    item.append(detail,menu);
+    return item;
+  });
+  el('#queue').replaceChildren(...items);
+}
+function waitFor(clip, event) {
+  return new Promise((resolve,reject) => {
+    const timer = setTimeout(fail,15000);
+    function cleanup() {
+      clearTimeout(timer);
+      clip.removeEventListener(event,done);
+      clip.removeEventListener('error',fail);
+    }
+    function done() { cleanup(); resolve(); }
+    function fail() { cleanup(); reject(Error('Could not decode clip. Try a short H.264 MP4.')); }
+    clip.addEventListener(event,done);
+    clip.addEventListener('error',fail);
+  });
+}
+async function inspect(file) {
+  if (!active) {
+    el('#inbox').hidden = true;
+    progress.textContent = 'File preview · Double-click Start MoMo.command for automatic analysis.';
+    const preview = clips[sample]?.preview;
+    if (file) {
+      automatic.textContent = 'Launch the Mac app and choose this clip again to analyze it.';
+    } else if (!preview) {
+      automatic.textContent = 'Launch Start MoMo.command to analyze this sample.';
+    } else if (!preview.complaint) {
+      automatic.replaceChildren(node('b','Sample result · No ticket filed'), node('p',preview.evidence));
+    } else {
+      automatic.replaceChildren(node('b',preview.reviewed ? 'Sample result · Owner corrected' : 'Sample result · Previously analyzed'),
+        node('p',preview.behavior), node('blockquote', preview.complaint), node('small',preview.evidence));
+    }
+    return;
+  }
+  const token = ++run;
+  currentId = null;
+  automatic.textContent = 'Checking for a dog across nine frames…';
+  progress.textContent = 'Reading video locally…';
+  const clip = document.createElement('video');
+  clip.muted = true;
+  clip.playsInline = true;
+  clip.preload = 'auto';
+  const url = localUrl || sample;
+  try {
+    const blob = file || await (await fetch(sample)).blob();
+    if (blob.size > 150 * 1024 * 1024) throw Error('Choose a clip under 150 MB.');
+    const hash = await crypto.subtle.digest('SHA-256',await blob.arrayBuffer());
+    const digest = Array.from(new Uint8Array(hash), b=>b.toString(16).padStart(2,'0')).join('');
+    if (token !== run) return;
+    const loaded = waitFor(clip,'loadedmetadata');
+    clip.src = url;
+    await loaded;
+    if (!(clip.duration >= 1 && clip.duration <= 60)) throw Error('Choose a 1–60 second clip.');
+    const canvas = document.createElement('canvas');
+    const scale = Math.min(1, 400 / Math.max(clip.videoWidth,clip.videoHeight));
+    canvas.width = Math.max(1, Math.round(clip.videoWidth * scale));
+    canvas.height = Math.max(1, Math.round(clip.videoHeight * scale));
+    const ctx = canvas.getContext('2d'), frames = [];
+    for (let i=0; i<9; i++) {
+      if (token !== run) return;
+      progress.textContent = 'Reading frame ' + (i+1) + ' of 9…';
+      const seeked = waitFor(clip,'seeked');
+      clip.currentTime = clip.duration * (i + 0.5) / 9;
+      await seeked;
+      ctx.drawImage(clip,0,0,canvas.width,canvas.height);
+      frames.push(canvas.toDataURL('image/jpeg',0.9).split(',')[1]);
+    }
+    if (token !== run) return;
+    progress.textContent = 'Checking for dog movement…';
+    const result = await api('/analyze',{digest,frames});
+    if (token !== run) return;
+    if (result.ticket) {
+      showTicket(result.ticket);
+      progress.textContent = result.duplicate ? 'Already filed · Showing the saved ticket.' : 'Ticket filed automatically.';
+    } else {
+      automatic.textContent = 'No clear movement from a single dog. Try a steady clip with the dog in view.';
+      progress.textContent = 'Review complete · No ticket filed.';
+    }
+    await refreshQueue();
+  } catch (error) {
+    if (token === run) {
+      progress.textContent = error.message;
+      if (!currentId) automatic.textContent = 'Could not complete the review.';
+    }
+  } finally {
+    clip.removeAttribute('src');
+    clip.load();
+  }
+}
+if (active) refreshQueue().catch(() => { el('#queue').textContent = 'Could not read saved tickets.'; });
+inspect(null);
+</script>
+</html>

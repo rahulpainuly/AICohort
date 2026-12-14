@@ -1,0 +1,47 @@
+<div class="intro">
+<span class="tag">Video review &nbsp; / &nbsp; Four sample clips</span>
+<h1>What’s MoMo doing?</h1>
+<p class="lead">Choose a clip and compare what you see with the saved result. This offline demo replays earlier analyses. The Mac app processes new videos.</p>
+</div>
+<div id="choices" class="choices" role="group" aria-label="Choose a sample clip"></div>
+<div class="player">
+<figure><video controls playsinline muted preload="auto" aria-label="Selected sample clip"></video><figcaption id="caption"></figcaption></figure>
+<section class="dark" aria-live="polite" aria-atomic="true">
+<span class="tag" id="decision"></span><h3 id="observation"></h3>
+<blockquote id="quote"></blockquote><p id="why"></p>
+</section>
+</div>
+<noscript>Enable JavaScript in your browser to select clips and try text predictions.</noscript>
+<!--MANUAL-->
+<details><summary>About the results and video credits</summary>
+<p>Apple Vision checked nine frames per clip. A position change of at least 18% along one axis can trigger a ticket. The dog must appear in at least five frames. Camera movement can affect the result.</p>
+<p>The two ticket descriptions include owner feedback. The application does not recognize an individual dog, hear barking or infer intent. The sample names describe the scenes.</p>
+<p>Room patrol footage by ROMAN ODINTSOV, <a href="https://www.pexels.com/video/dog-walking-inside-a-house-8746825/">Pexels</a> · <a href="https://www.pexels.com/license/">Pexels License</a>. Source and license details for the other three clips were not provided. Confirm usage rights before redistributing those clips.</p>
+</details>
+<script>
+(() => {
+  const videos = /*VIDEOS*/;
+  const find = id => document.getElementById(id);
+  const player = document.querySelector('video');
+  const buttons = videos.map((clip,index) => {
+    const button = document.createElement('button');
+    button.textContent = clip.name;
+    button.onclick = () => select(index);
+    find('choices').append(button);
+    return button;
+  });
+  function select(index) {
+    const clip = videos[index], result = clip.result;
+    buttons.forEach((btn,i) => btn.setAttribute('aria-pressed',String(index===i)));
+    player.pause();
+    player.src = clip.src;
+    player.setAttribute('aria-label',clip.name + ', silent video');
+    find('caption').textContent = clip.name + '  ·  ' + clip.duration + ' seconds  ·  Silent';
+    find('decision').textContent = result.complaint ? 'Ticket filed  /  Owner reviewed' : 'No ticket filed';
+    find('observation').textContent = result.behavior || 'The dog stayed near the same position.';
+    find('quote').textContent = result.complaint || '';
+    find('why').textContent = result.evidence;
+  }
+  select(0);
+})();
+</script>

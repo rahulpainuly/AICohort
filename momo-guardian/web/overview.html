@@ -1,0 +1,54 @@
+<section class="hero">
+<div>
+<span class="tag">Computer vision for pet owners</span>
+<h1>From a short clip to a moment worth checking.</h1>
+<p class="lead">MoMo Guardian helps dog owners review activity at home. It checks a video for movement and turns a significant change into a short ticket written in the dog’s voice.</p>
+<nav><a href="#demo" id="watch">▶ &nbsp; Watch the 9.5-second demo</a><a href="#method">How it works</a></nav>
+</div>
+<figure><img src="PHOTO_URL" alt="MoMo resting his chin and paw on the sofa"><figcaption>MoMo, the inspiration for the project.</figcaption></figure>
+</section>
+<section class="band" id="demo">
+<span class="tag">Video walkthrough &nbsp; / &nbsp; 9.5 seconds</span>
+<h2>From movement to a ticket</h2>
+<figure>
+<video id="walkthrough" controls muted playsinline preload="metadata" poster="POSTER_URL" aria-label="MoMo Guardian demonstration" aria-describedby="demo-caption">
+<source src="FILM_URL" type="video/webm">
+</video>
+<figcaption id="demo-caption">In this silent example, Apple Vision finds a dog in all nine frames. Its position shifts left by 31% of the frame width, triggering a ticket for the owner to review.</figcaption>
+</figure>
+<script>
+document.getElementById('watch').addEventListener('click', () => {
+  const film = document.getElementById('walkthrough');
+  film.currentTime = 0;
+  film.play().catch(() => film.focus());
+});
+</script>
+</section>
+<section class="band" id="method">
+<span class="tag">Inside the Mac app</span>
+<h2>What happens when you choose a clip?</h2>
+<div class="cards">
+<article><b>1</b><h3>Find the dog</h3><p>The browser samples nine frames from a 1–60 second clip. Apple Vision checks each frame for a dog. The app needs a detection in at least five frames and skips scenes with multiple detected dogs.</p></article>
+<article><b>2</b><h3>Measure movement</h3><p>The app compares the dog’s position across frames. A shift of at least 18% of the frame width or height can trigger a ticket. A steady camera helps prevent false alerts.</p></article>
+<article><b>3</b><h3>Review the ticket</h3><p>The app saves the evidence and a short, playful message. Owners can mark the ticket resolved or incorrect. Selecting the same file again brings back its existing ticket.</p></article>
+</div>
+</section>
+<section class="dark split" id="example">
+<div><span class="tag">Case study &nbsp; / &nbsp; Doorway</span>
+<h2>What did the camera see?</h2>
+<p>The dog stood up beside a glass door. The detector found a dog in eight of nine frames and measured a 25% upward shift. The owner added that the dog was barking. The video has no audio track.</p></div>
+<div><span class="tag">Owner-reviewed ticket</span>
+<blockquote>“Dear Parents, I’m waiting at the door and barking. Is anyone on door duty? Please come check on me!”</blockquote>
+<p style="margin-top:20px">The owner’s correction applies to this clip only. The detector cannot confirm barking or explain why the dog is at the door.</p></div>
+</section>
+<section class="band">
+<span class="tag">Pilot observations</span><h2>Four clips, two tickets</h2>
+<div class="split">
+<div><h3>Movement prompted a review</h3><p>The room and doorway clips crossed the movement threshold. The resting dog and the dog at the bowl stayed close enough to their original positions that neither clip triggered a ticket.</p></div>
+<div><h3>What the results tell us</h3><p>These four examples illustrate how the rule works. They do not establish accuracy. The next evaluation should test more dogs, camera angles and lighting conditions, counting missed events and false alerts.</p></div>
+</div>
+</section>
+<section class="band split">
+<div><h3>Try the companion demo</h3><p>Open <b>MoMo-Guardian-Demo.html</b> in a browser to compare four saved results. The optional text exercise compares words against 15 examples. It works independently of the video detector.</p></div>
+<div><h3>Local processing</h3><p>The Mac app runs Apple Vision on the device. It stores tickets and file fingerprints in SQLite. The shared demo contains the four silent clips and their prepared results. It includes no personal ticket database.</p></div>
+</section>

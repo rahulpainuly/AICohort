@@ -1,0 +1,92 @@
+[
+  {
+    "text": "MoMo is whining by the front door.",
+    "label": "wants_outside",
+    "suggestion": "Check whether he needs a bathroom break or a walk.",
+    "reply": "I have been waiting by this door for ages. It is clearly time for my important outdoor inspection."
+  },
+  {
+    "text": "He keeps bringing me his leash.",
+    "label": "wants_walk",
+    "suggestion": "If it fits your routine, take him for a walk or a play session.",
+    "reply": "I submitted my walking request in leash form. Please process it promptly."
+  },
+  {
+    "text": "MoMo is barking while I am on a video call.",
+    "label": "wants_attention",
+    "suggestion": "Offer a calm activity, or give him a little attention when you have a break.",
+    "reply": "Your meeting has gone on long enough. I would like to speak to the manager. The manager is you."
+  },
+  {
+    "text": "He is pacing around the kitchen while we eat.",
+    "label": "interested_in_food",
+    "suggestion": "Keep people food out of reach; offer his own meal or a safe settling activity if appropriate.",
+    "reply": "I notice the humans are eating without consulting the household dog. I find this process concerning."
+  },
+  {
+    "text": "MoMo keeps nudging his empty water bowl.",
+    "label": "needs_water",
+    "suggestion": "Refill his bowl and make sure fresh water is available.",
+    "reply": "My water department appears to be experiencing an outage. Please restore service."
+  },
+  {
+    "text": "He is carrying a toy around and dropping it at my feet.",
+    "label": "wants_play",
+    "suggestion": "Try a short play session if you are available.",
+    "reply": "I brought the agenda. It says: play now, play later, and then play again."
+  },
+  {
+    "text": "MoMo is looking out the window and barking at people.",
+    "label": "reacting_outside",
+    "suggestion": "Reduce the view or redirect him to a calmer activity.",
+    "reply": "Someone walked past my window without an appointment. I had to report it."
+  },
+  {
+    "text": "He follows me from room to room.",
+    "label": "wants_company",
+    "suggestion": "Give him a comfortable spot nearby and reward calm settling.",
+    "reply": "I am not following you. I am providing premium household supervision."
+  },
+  {
+    "text": "MoMo whines inside but seems calm when we are outside.",
+    "label": "unsettled_indoors",
+    "suggestion": "Try a quiet resting spot, familiar toy, or brief calm activity indoors.",
+    "reply": "Outside has excellent smells and fewer walls. I would like to discuss the indoor arrangement."
+  },
+  {
+    "text": "He is barking at a new box in the living room.",
+    "label": "curious_or_wary",
+    "suggestion": "Let him observe from a comfortable distance; do not force him to approach.",
+    "reply": "A mysterious rectangle has entered the house. I recommend an investigation, with backup."
+  },
+  {
+    "text": "MoMo keeps scratching at the bedroom door.",
+    "label": "wants_access_or_company",
+    "suggestion": "Check what he may be asking for, then guide him to his usual resting place.",
+    "reply": "I believe there is a meeting happening in there, and I have not been invited."
+  },
+  {
+    "text": "He is sniffing the same patch of grass for a long time.",
+    "label": "exploring_scent",
+    "suggestion": "Give him time to sniff, as long as the area is safe.",
+    "reply": "I am reading the neighborhood news. Please do not rush me through the headlines."
+  },
+  {
+    "text": "MoMo jumps when guests arrive.",
+    "label": "overexcited_greeting",
+    "suggestion": "Ask guests to wait for calm behavior before greeting him; reward calm moments.",
+    "reply": "Guests! I prepared a welcome ceremony involving all four paws and possibly a small jump."
+  },
+  {
+    "text": "He is curled up in his bed and does not want to play.",
+    "label": "resting",
+    "suggestion": "Let him rest and check in later.",
+    "reply": "I am unavailable. Please leave toys and compliments by the bed."
+  },
+  {
+    "text": "MoMo keeps nudging my hand while I work.",
+    "label": "wants_attention",
+    "suggestion": "Give him a brief break or offer a calm activity nearby.",
+    "reply": "Your hand appears to be idle. I have assigned it a petting task."
+  }
+]

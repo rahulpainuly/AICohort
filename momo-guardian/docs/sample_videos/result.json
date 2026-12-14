@@ -1,0 +1,20 @@
+{
+  "ef07274d9dcfac17e1105cacbcae6ea30053d2f5d4775859b939cc71c9d1cc43": {
+    "evidence": "Dog detected in 9/9 sampled frames. No sustained position shift reached the movement threshold."
+  },
+  "dea3388a03f0a5d8add4727f7912e8e78414ed95605130b32eb56364adfae0d3": {
+    "evidence": "Dog detected in 9/9 sampled frames. No sustained position shift reached the movement threshold."
+  },
+  "aee7e5bdaa9ebe41a4ac02b0e97687d55733a9bb0bd44297e82c259d66cb2227": {
+    "reviewed": true,
+    "behavior": "It seems like your dog is barking at the door.",
+    "complaint": "Dear Parents, I’m waiting at the door and barking. Is anyone on door duty? Please come check on me!",
+    "evidence": "The dog stands up by the glass door and looks outside. Barking was reported by the owner. This clip has no audio track."
+  },
+  "56e1dd0bcfa028a71f628ce5901af6fdf918e5cf6572612b757b3bb46d36c2cb": {
+    "behavior": "It seems like your dog is roaming around the room.",
+    "complaint": "Dear Parents, I’m making my rounds. Care to join me for a lap around the room?",
+    "evidence": "Dog detected in 9/9 frames. Position shifted 31% of the frame left. Camera movement can affect this estimate.",
+    "reviewed": true
+  }
+}
