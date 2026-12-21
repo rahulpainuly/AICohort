@@ -1,0 +1,182 @@
+[
+  [
+    "When is the evening walk scheduled?",
+    "direct",
+    "R4",
+    "18:00"
+  ],
+  [
+    "What time is breakfast?",
+    "direct",
+    "R2",
+    "08:15"
+  ],
+  [
+    "What is the usual bedtime?",
+    "direct",
+    "R6",
+    "22:00"
+  ],
+  [
+    "Could you hear barking in the doorway video?",
+    "direct",
+    "C2",
+    "no audio"
+  ],
+  [
+    "Did the resting clip create a ticket?",
+    "direct",
+    "C3",
+    "No movement ticket"
+  ],
+  [
+    "How far did the dog move in the walking clip?",
+    "direct",
+    "C1",
+    "31%"
+  ],
+  [
+    "What helped after the latest evening wait by the door?",
+    "multi",
+    "E30 T30 A30 F30",
+    "evening walk"
+  ],
+  [
+    "What did the parent confirm after the last doorbell event?",
+    "multi",
+    "E24 T24 A24 F24",
+    "visitor greeting"
+  ],
+  [
+    "What was the response the last time MoMo nudged the water bowl?",
+    "multi",
+    "E20 T20 A20",
+    "water refill"
+  ],
+  [
+    "What worked the last time MoMo brought a ball?",
+    "multi",
+    "E29 T29 A29 F29",
+    "tug game"
+  ],
+  [
+    "What did the family do after the last leash event?",
+    "multi",
+    "E26 T26 A26",
+    "evening walk"
+  ],
+  [
+    "What response followed the morning door event on December 20?",
+    "multi",
+    "E28 T28 A28 F28",
+    "outdoor break"
+  ],
+  [
+    "What helped at the front door on December 13 in the evening?",
+    "multi",
+    "E09 T09 A09 F09",
+    "visitor greeting"
+  ],
+  [
+    "Was a response confirmed for E17?",
+    "multi",
+    "E17 T17 A17 F17",
+    "quiet break"
+  ],
+  [
+    "What happened after the delivery van on December 18?",
+    "multi",
+    "E23 T23 A23",
+    "closing the curtains"
+  ],
+  [
+    "What time is dinner on vacation in July?",
+    "unknown",
+    "",
+    ""
+  ],
+  [
+    "Is MoMo sick?",
+    "unknown",
+    "",
+    ""
+  ],
+  [
+    "What happened at the door on December 1?",
+    "unknown",
+    "",
+    ""
+  ],
+  [
+    "What is MoMo\u2019s favorite song?",
+    "unknown",
+    "",
+    ""
+  ],
+  [
+    "What happened that time?",
+    "unknown",
+    "",
+    ""
+  ],
+  [
+    "What helped when the door chime sounded?",
+    "multi",
+    "E24 T24 A24 F24",
+    "visitor greeting"
+  ],
+  [
+    "When is his supper scheduled?",
+    "direct",
+    "R5",
+    "19:00"
+  ],
+  [
+    "What did the family do when he fetched his tennis ball?",
+    "multi",
+    "E29 T29 A29 F29",
+    "tug game"
+  ],
+  [
+    "Why was MoMo at the door?",
+    "unknown",
+    "",
+    ""
+  ],
+  [
+    "What did the ticket T14 say?",
+    "direct",
+    "T14",
+    "observation E14"
+  ],
+  [
+    "What happened after MoMo was at the window on December 15?",
+    "multi",
+    "E13 T13 A13",
+    "closing the curtains"
+  ],
+  [
+    "Which response helped the last time he paced by the food bowl?",
+    "multi",
+    "E21 T21 A21 F21",
+    "dinner"
+  ],
+  [
+    "What was the most recent confirmed response when MoMo greeted a courier?",
+    "unknown",
+    "",
+    ""
+  ],
+  [
+    "What did the family do about the mid-afternoon toy request?",
+    "multi",
+    "E29 T29 A29 F29",
+    "tug game"
+  ],
+  [
+    "How many visits to the water bowl are recorded?",
+    "direct",
+    "E02 E10 E20",
+    "3"
+  ]
+]

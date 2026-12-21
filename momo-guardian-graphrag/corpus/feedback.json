@@ -1,0 +1,107 @@
+[
+  {
+    "id": "F01",
+    "kind": "feedback",
+    "text": "A parent confirmed that the response in A01 helped.",
+    "action": "A01",
+    "source": "Synthetic"
+  },
+  {
+    "id": "F03",
+    "kind": "feedback",
+    "text": "A parent confirmed that the response in A03 helped.",
+    "action": "A03",
+    "source": "Synthetic"
+  },
+  {
+    "id": "F05",
+    "kind": "feedback",
+    "text": "A parent confirmed that the response in A05 helped.",
+    "action": "A05",
+    "source": "Synthetic"
+  },
+  {
+    "id": "F07",
+    "kind": "feedback",
+    "text": "A parent confirmed that the response in A07 helped.",
+    "action": "A07",
+    "source": "Synthetic"
+  },
+  {
+    "id": "F09",
+    "kind": "feedback",
+    "text": "A parent confirmed that the response in A09 helped.",
+    "action": "A09",
+    "source": "Synthetic"
+  },
+  {
+    "id": "F12",
+    "kind": "feedback",
+    "text": "A parent confirmed that the response in A12 helped.",
+    "action": "A12",
+    "source": "Synthetic"
+  },
+  {
+    "id": "F14",
+    "kind": "feedback",
+    "text": "A parent confirmed that the response in A14 helped.",
+    "action": "A14",
+    "source": "Synthetic"
+  },
+  {
+    "id": "F17",
+    "kind": "feedback",
+    "text": "A parent confirmed that the response in A17 helped.",
+    "action": "A17",
+    "source": "Synthetic"
+  },
+  {
+    "id": "F18",
+    "kind": "feedback",
+    "text": "A parent confirmed that the response in A18 helped.",
+    "action": "A18",
+    "source": "Synthetic"
+  },
+  {
+    "id": "F21",
+    "kind": "feedback",
+    "text": "A parent confirmed that the response in A21 helped.",
+    "action": "A21",
+    "source": "Synthetic"
+  },
+  {
+    "id": "F24",
+    "kind": "feedback",
+    "text": "A parent confirmed that the response in A24 helped.",
+    "action": "A24",
+    "source": "Synthetic"
+  },
+  {
+    "id": "F27",
+    "kind": "feedback",
+    "text": "A parent confirmed that the response in A27 helped.",
+    "action": "A27",
+    "source": "Synthetic"
+  },
+  {
+    "id": "F28",
+    "kind": "feedback",
+    "text": "A parent confirmed that the response in A28 helped.",
+    "action": "A28",
+    "source": "Synthetic"
+  },
+  {
+    "id": "F29",
+    "kind": "feedback",
+    "text": "A parent confirmed that the response in A29 helped.",
+    "action": "A29",
+    "source": "Synthetic"
+  },
+  {
+    "id": "F30",
+    "kind": "feedback",
+    "text": "A parent confirmed that the response in A30 helped.",
+    "action": "A30",
+    "source": "Synthetic"
+  }
+]

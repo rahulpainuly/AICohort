@@ -1,0 +1,242 @@
+[
+  {
+    "id": "A01",
+    "kind": "action",
+    "text": "The recorded response to T01 was an outdoor break.",
+    "outcome": "an outdoor break",
+    "ticket": "T01",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A02",
+    "kind": "action",
+    "text": "The recorded response to T02 was a water refill.",
+    "outcome": "a water refill",
+    "ticket": "T02",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A03",
+    "kind": "action",
+    "text": "The recorded response to T03 was an evening walk.",
+    "outcome": "an evening walk",
+    "ticket": "T03",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A04",
+    "kind": "action",
+    "text": "The recorded response to T04 was closing the curtains.",
+    "outcome": "closing the curtains",
+    "ticket": "T04",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A05",
+    "kind": "action",
+    "text": "The recorded response to T05 was a game of fetch.",
+    "outcome": "a game of fetch",
+    "ticket": "T05",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A06",
+    "kind": "action",
+    "text": "The recorded response to T06 was dinner.",
+    "outcome": "dinner",
+    "ticket": "T06",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A07",
+    "kind": "action",
+    "text": "The recorded response to T07 was an outdoor break.",
+    "outcome": "an outdoor break",
+    "ticket": "T07",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A08",
+    "kind": "action",
+    "text": "The recorded response to T08 was a short play break.",
+    "outcome": "a short play break",
+    "ticket": "T08",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A09",
+    "kind": "action",
+    "text": "The recorded response to T09 was a visitor greeting.",
+    "outcome": "a visitor greeting",
+    "ticket": "T09",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A10",
+    "kind": "action",
+    "text": "The recorded response to T10 was a water refill.",
+    "outcome": "a water refill",
+    "ticket": "T10",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A11",
+    "kind": "action",
+    "text": "The recorded response to T11 was a game of fetch.",
+    "outcome": "a game of fetch",
+    "ticket": "T11",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A12",
+    "kind": "action",
+    "text": "The recorded response to T12 was a visitor greeting.",
+    "outcome": "a visitor greeting",
+    "ticket": "T12",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A13",
+    "kind": "action",
+    "text": "The recorded response to T13 was closing the curtains.",
+    "outcome": "closing the curtains",
+    "ticket": "T13",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A14",
+    "kind": "action",
+    "text": "The recorded response to T14 was an evening walk.",
+    "outcome": "an evening walk",
+    "ticket": "T14",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A15",
+    "kind": "action",
+    "text": "The recorded response to T15 was dinner.",
+    "outcome": "dinner",
+    "ticket": "T15",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A16",
+    "kind": "action",
+    "text": "The recorded response to T16 was an outdoor break.",
+    "outcome": "an outdoor break",
+    "ticket": "T16",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A17",
+    "kind": "action",
+    "text": "The recorded response to T17 was a quiet break.",
+    "outcome": "a quiet break",
+    "ticket": "T17",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A18",
+    "kind": "action",
+    "text": "The recorded response to T18 was an evening walk.",
+    "outcome": "an evening walk",
+    "ticket": "T18",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A19",
+    "kind": "action",
+    "text": "The recorded response to T19 was a short play break.",
+    "outcome": "a short play break",
+    "ticket": "T19",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A20",
+    "kind": "action",
+    "text": "The recorded response to T20 was a water refill.",
+    "outcome": "a water refill",
+    "ticket": "T20",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A21",
+    "kind": "action",
+    "text": "The recorded response to T21 was dinner.",
+    "outcome": "dinner",
+    "ticket": "T21",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A22",
+    "kind": "action",
+    "text": "The recorded response to T22 was an outdoor break.",
+    "outcome": "an outdoor break",
+    "ticket": "T22",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A23",
+    "kind": "action",
+    "text": "The recorded response to T23 was closing the curtains.",
+    "outcome": "closing the curtains",
+    "ticket": "T23",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A24",
+    "kind": "action",
+    "text": "The recorded response to T24 was a visitor greeting.",
+    "outcome": "a visitor greeting",
+    "ticket": "T24",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A25",
+    "kind": "action",
+    "text": "The recorded response to T25 was a short play break.",
+    "outcome": "a short play break",
+    "ticket": "T25",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A26",
+    "kind": "action",
+    "text": "The recorded response to T26 was an evening walk.",
+    "outcome": "an evening walk",
+    "ticket": "T26",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A27",
+    "kind": "action",
+    "text": "The recorded response to T27 was an outdoor break.",
+    "outcome": "an outdoor break",
+    "ticket": "T27",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A28",
+    "kind": "action",
+    "text": "The recorded response to T28 was an outdoor break.",
+    "outcome": "an outdoor break",
+    "ticket": "T28",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A29",
+    "kind": "action",
+    "text": "The recorded response to T29 was a tug game.",
+    "outcome": "a tug game",
+    "ticket": "T29",
+    "source": "Synthetic"
+  },
+  {
+    "id": "A30",
+    "kind": "action",
+    "text": "The recorded response to T30 was an evening walk.",
+    "outcome": "an evening walk",
+    "ticket": "T30",
+    "source": "Synthetic"
+  }
+]

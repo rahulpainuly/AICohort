@@ -1,0 +1,430 @@
+[
+  {
+    "file": "results",
+    "question": 1,
+    "claims": [
+      [
+        "source sentence",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "results",
+    "question": 2,
+    "claims": [
+      [
+        "source sentence",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "results",
+    "question": 3,
+    "claims": [
+      [
+        "source sentence",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "results",
+    "question": 4,
+    "claims": [
+      [
+        "source sentence",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "results",
+    "question": 5,
+    "claims": [
+      [
+        "source sentence",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "results",
+    "question": 6,
+    "claims": [
+      [
+        "source sentence",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "results",
+    "question": 7,
+    "claims": [
+      [
+        "observation",
+        true
+      ],
+      [
+        "linked response",
+        true
+      ],
+      [
+        "parent confirmation",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "results",
+    "question": 8,
+    "claims": [
+      [
+        "observation",
+        true
+      ],
+      [
+        "linked response",
+        true
+      ],
+      [
+        "parent confirmation",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "results",
+    "question": 9,
+    "claims": [
+      [
+        "observation",
+        true
+      ],
+      [
+        "linked response",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "results",
+    "question": 10,
+    "claims": [
+      [
+        "observation",
+        true
+      ],
+      [
+        "linked response",
+        true
+      ],
+      [
+        "parent confirmation",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "results",
+    "question": 11,
+    "claims": [
+      [
+        "observation",
+        true
+      ],
+      [
+        "linked response",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "results",
+    "question": 12,
+    "claims": [
+      [
+        "observation",
+        true
+      ],
+      [
+        "linked response",
+        true
+      ],
+      [
+        "parent confirmation",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "results",
+    "question": 13,
+    "claims": [
+      [
+        "observation",
+        true
+      ],
+      [
+        "linked response",
+        true
+      ],
+      [
+        "parent confirmation",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "results",
+    "question": 14,
+    "claims": [
+      [
+        "observation",
+        true
+      ],
+      [
+        "linked response",
+        true
+      ],
+      [
+        "parent confirmation",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "results",
+    "question": 15,
+    "claims": [
+      [
+        "observation",
+        true
+      ],
+      [
+        "linked response",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "results",
+    "question": 21,
+    "claims": [
+      [
+        "observation",
+        true
+      ],
+      [
+        "linked response",
+        true
+      ],
+      [
+        "parent confirmation",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "results",
+    "question": 22,
+    "claims": [
+      [
+        "source sentence",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "results",
+    "question": 23,
+    "claims": [
+      [
+        "observation",
+        true
+      ],
+      [
+        "linked response",
+        true
+      ],
+      [
+        "parent confirmation",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "results",
+    "question": 25,
+    "claims": [
+      [
+        "source sentence",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "results",
+    "question": 26,
+    "claims": [
+      [
+        "observation",
+        true
+      ],
+      [
+        "linked response",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "results",
+    "question": 27,
+    "claims": [
+      [
+        "observation",
+        true
+      ],
+      [
+        "linked response",
+        true
+      ],
+      [
+        "parent confirmation",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "results",
+    "question": 29,
+    "claims": [
+      [
+        "observation",
+        true
+      ],
+      [
+        "linked response",
+        true
+      ],
+      [
+        "parent confirmation",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "results",
+    "question": 30,
+    "claims": [
+      [
+        "count matches distinct event IDs",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "stress-results",
+    "question": 1,
+    "claims": [
+      [
+        "observation",
+        true
+      ],
+      [
+        "linked response",
+        true
+      ],
+      [
+        "parent confirmation",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "stress-results",
+    "question": 2,
+    "claims": [
+      [
+        "source sentence",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "stress-results",
+    "question": 3,
+    "claims": [
+      [
+        "observation",
+        true
+      ],
+      [
+        "linked response",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "stress-results",
+    "question": 4,
+    "claims": [
+      [
+        "observation",
+        true
+      ],
+      [
+        "linked response",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "stress-results",
+    "question": 5,
+    "claims": [
+      [
+        "observation",
+        true
+      ],
+      [
+        "linked response",
+        true
+      ],
+      [
+        "parent confirmation",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "stress-results",
+    "question": 6,
+    "claims": [
+      [
+        "observation",
+        true
+      ],
+      [
+        "linked response",
+        true
+      ],
+      [
+        "parent confirmation",
+        true
+      ]
+    ]
+  },
+  {
+    "file": "stress-results",
+    "question": 7,
+    "claims": [
+      [
+        "source sentence",
+        true
+      ]
+    ]
+  }
+]

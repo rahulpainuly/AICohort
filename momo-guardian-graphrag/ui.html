@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'">
+<title>MoMo Guardian • Memory</title>
+<style>
+*{box-sizing:border-box}
+:root{--forest:#103d34;--ink:#153d36;--gray:#50645f;--paper:#f6f6ef;--line:#d7e1db;--mint:#d6eee1;--gold:#ffda92}
+body{margin:0;background:var(--paper);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+main,header,footer{width:min(1160px,92%);margin:auto}
+header,nav,.row,.brand,.between,.chips,.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.between{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:760;font-size:21px;letter-spacing:-.65px}
+img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 12%}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:1px solid transparent;background:transparent;border-radius:12px;padding:9px 14px;font-weight:640;font-size:14px}
+button:hover,button[aria-pressed=true]{background:var(--mint)}
+nav button[aria-pressed=true],.primary{background:var(--forest);color:white}
+.primary:hover,nav button:hover{background:#23604d;color:white}
+:focus-visible{outline:3px solid #bd651f;outline-offset:3px}
+label,small,footer{font-size:13px;color:var(--gray)}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(36px,5vw,58px)/1.12 Georgia,serif;letter-spacing:-.04em;margin:6px 0 12px}
+h2{font-size:20px;letter-spacing:-.4px}
+h3{font-size:16px}
+p{color:var(--gray)}
+.tag{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:750;color:#885121}
+.intro{padding:32px 0 22px}
+.grid{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);align-items:start;gap:18px}
+.panel{background:white;padding:clamp(18px,2.4vw,30px);border:1px solid var(--line);border-radius:22px;margin-bottom:18px;min-width:0}
+.dark{background:var(--forest);color:white;border:none}
+.dark small,.dark p{color:#d1e6dd}.dark .tag{color:var(--gold)}
+#answer{font:normal clamp(20px,2.1vw,26px)/1.4 Georgia,serif;margin:16px 0;overflow-wrap:anywhere}
+#answer button{background:#32594e;color:#ffe3ad;font:bold 14px system-ui;padding:4px 6px;vertical-align:middle;border-radius:6px}
+#answer button:hover{color:var(--forest);background:white}
+#asked{font-size:16px;overflow-wrap:anywhere}
+#meta{font-size:13px;color:#d0e3d8;margin-top:16px}
+#askform{display:flex;gap:8px;background:white;padding:9px;border:1px solid #acc0b4;border-radius:18px;box-shadow:0 5px 14px #103d3406}
+input,textarea,select{background:white;padding:11px;border-radius:10px;border:1px solid var(--line);max-width:100%;min-width:0}
+textarea{width:100%;display:block;margin:10px 0}
+#q{flex:1;border:0}
+.chips{margin:14px 0 23px;gap:8px}
+.chips button,.outline{background:white;border-color:var(--line);border-radius:22px;padding:7px 14px}
+.chips button:hover,.chips button[aria-pressed=true],.outline:hover{background:var(--mint);border-color:#7ab098}
+.badge{display:inline-block;background:#e5eee6;font-size:12px;font-weight:650;padding:5px 10px;border-radius:10px;color:var(--ink)}
+.flow{padding:20px 0;gap:4px;align-items:center}
+.flow button{background:#f0f5ef;padding:12px 9px;min-width:60px;display:grid;gap:3px;justify-items:center}
+.flow button[aria-pressed=true]{background:var(--gold)}
+.flow span{font-size:11px;color:#446159}
+.flow i{font-style:normal;color:#739182}
+#source,#detail{padding:16px;background:var(--paper);border-radius:14px;overflow-wrap:anywhere}
+#source p,#detail p{margin:7px 0;color:var(--ink)}
+summary{cursor:pointer;font-size:15px;font-weight:650;padding:12px 0}
+details{margin-top:14px;border-top:1px solid var(--line)}
+#history button,#records button{display:block;width:100%;text-align:left;padding:11px;font-weight:500;border-radius:9px;overflow-wrap:anywhere}
+#history,#records{max-height:450px;overflow:auto}
+#records button{border-bottom:1px solid #edf0ea}
+#history button:before{content:'↗  '}
+.hint{margin-top:12px;font-size:14px}
+#noteform[hidden],[hidden]{display:none!important}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.metrics article{padding:20px;border-radius:16px;background:white;border:1px solid var(--line)}
+.metrics article:last-child{background:var(--mint)}
+.big{font:normal 42px Georgia,serif;display:block;margin:9px 0}
+.bar{height:8px;border-radius:10px;background:#d1dfd8;overflow:hidden;margin:12px 0}
+.bar div{height:100%;background:#287462}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;border-bottom:1px solid var(--line);padding:12px 9px;vertical-align:top}
+td button{text-align:left;padding:0;text-decoration:underline}
+.scroll{overflow:auto}
+.chart{width:100%;background:#f9faf6;border-radius:16px;margin-top:16px}
+.chart g{cursor:pointer}
+.chart g:hover circle,.chart g:focus circle{stroke:#b3682a;stroke-width:4}
+footer{padding:18px 0 30px;border-top:1px solid var(--line);margin-top:22px}
+#comparison article{border-top:1px solid var(--line);padding:14px 0}
+#comparison p{font-size:15px;margin-top:5px}
+@media(max-width:820px){.grid,.metrics{grid-template-columns:1fr}.intro{padding:22px 0 16px}header{gap:15px}nav{gap:4px}nav button{padding:9px 10px}header>.badge{display:none}.chips button{font-size:13px;padding:7px 10px}#q{font-size:16px}.panel{padding:18px}}
+#tour{position:fixed;z-index:5;bottom:12px;left:50%;transform:translateX(-50%);width:min(96%,1100px);margin:0;padding:14px 22px;box-shadow:0 10px 50px #0003;color:#193d34;background:#ffedca;max-height:40vh;overflow:auto}
+#tour p{color:#193d34;font-size:16px}
+#tour button{padding:5px 9px;border:1px solid #c1ae88}
+</style></head>
+<body>
+<header><div class="brand"><img alt="" src="MOMO_PHOTO">MoMo Guardian <span class="badge">2.0</span></div>
+<nav aria-label="Main"><button data-tab="ask">Ask MoMo</button><button data-tab="map">Memory graph</button><button data-tab="lab">RAG lab</button></nav>
+<button class="outline" id="startTour">▶ Guided tour · 2m 12s</button></header>
+<main>
+<section id="ask">
+<div class="intro"><span class="tag">Personal memory &nbsp; / &nbsp; GraphRAG</span>
+<h1>Same door, different story.</h1>
+<p>Explore a synthetic household log from December 11–20, 2026. Select a moment to see which response helped.</p></div>
+<form id="askform"><input id="q" aria-label="Ask a question" placeholder="Ask about a routine, event or sample clip…" required maxlength="350" autocomplete="off"><button class="primary">Ask ↗</button></form>
+<div class="chips" id="suggestions"></div>
+<div class="grid"><div>
+<section class="panel dark" aria-live="polite"><div class="between"><span class="tag">Answer with evidence</span><small id="origin"></small></div>
+<h2 id="asked"></h2><div id="answer"></div><p id="note"></p><div id="meta"></div></section>
+<section class="panel">
+<div class="between"><h2>Compare retrieval</h2><button class="outline" id="compare">Show all three</button></div>
+<p class="hint">The same question runs through vector search, graph retrieval and graph retrieval with evidence checks.</p>
+<div id="comparison" hidden></div>
+</section>
+</div><div>
+<section class="panel"><div class="between"><h2>Follow the evidence</h2><button id="openMap">Open graph ↗</button></div>
+<p class="hint">Choose a record to read its source.</p>
+<div class="flow" id="path"></div><div id="source"></div>
+<details id="correction"><summary>Correct this event</summary>
+<form id="noteform"><label for="edit">Add your interpretation. It takes priority in this tab until you reload or remove it.</label>
+<textarea id="edit" maxlength="200" rows="2" placeholder="A family member arrived at the door."></textarea>
+<button class="primary">Save and ask again</button><button id="remove" type="button">Remove</button></form>
+</details>
+<details><summary>Retrieval details</summary><div id="trace"></div></details>
+</section>
+<section class="panel"><h2>Recent questions</h2><div id="history"></div></section></div></div>
+</section>
+<section id="map" hidden>
+<div class="intro"><span class="tag">Knowledge graph</span><h1>MoMo’s memory</h1><p>131 indexed records and 149 connections. Select a node to explore its neighbors. Session corrections appear alongside the original events.</p></div>
+<div class="grid"><section class="panel"><div class="between"><h2>Connected records</h2><button id="resetMap" class="outline">Latest event</button></div>
+<svg id="network" viewBox="0 0 560 420" class="chart" aria-label="Interactive neighborhood graph"></svg>
+<div id="pager" class="between"></div><div id="detail"></div></section>
+<section class="panel"><h2>Source library</h2>
+<div class="row" style="margin:15px 0"><input id="search" aria-label="Search records" placeholder="Find text or ID" style="flex:1"><select id="type" aria-label="Record type"><option value="">All types</option></select></div>
+<div id="records"></div></section></div></section>
+<section id="lab" hidden><div class="intro"><span class="tag">Evaluation harness</span><h1>Where does the graph help?</h1>
+<p>Inspect each benchmark question and rerun it in Ask MoMo. These are recorded local results on a small, author-designed corpus.</p></div>
+<div id="sets" class="chips"></div><div class="metrics" id="scores"></div>
+<section class="panel" style="margin-top:18px"><h2 id="labTitle"></h2><p id="labNote" class="hint"></p>
+<details><summary>How scoring works</summary><p>An answer passes when it includes every expected evidence ID and the target phrase. Unanswerable questions require abstention. Precision counts relevant final citations. Recall measures coverage of the required evidence. Latency measures the warm query engine in Node.js, excluding screen rendering. The graph can search typed fields across the corpus. The vector baseline has access to five neighbors. Results describe these specific pipelines.</p></details>
+<div class="scroll"><table><thead><tr><th>Question</th><th>Vector</th><th>Graph</th><th>Guarded</th></tr></thead><tbody id="cases"></tbody></table></div></section>
+</section>
+</main>
+<aside id="tour" class="panel" hidden><div class="between"><h3 id="step"></h3><div class="row">
+<button id="pause">Pause</button><button id="next">Next</button><button id="stop">End tour</button></div></div>
+<p id="caption" aria-live="polite"></p></aside>
+<footer>MoMo Guardian 2.0 &nbsp; · &nbsp; Rahul Painuly &nbsp; · &nbsp; The Gen Academy, Week 2<br>Local, template-based answers. Week 1 clips and synthetic events are separate sources. No live monitoring or veterinary diagnosis.</footer>
+<script>
+const data=/*INDEX*/;
+const results=/*RESULTS*/;
+const stress=/*STRESS*/;
+const before=/*BEFORE*/;
+/*ENGINE*/
+const g=createGuardian(data), $=id=>document.getElementById(id);
+const modes=['vector','graph','guard'], labels=['Vector only','GraphRAG','Guarded GraphRAG'];
+const questions=[
+ ['Morning','What helped at the door in the morning?'],
+ ['Evening','What helped after the latest evening wait by the door?'],
+ ['Doorbell','What did the parent confirm after the last doorbell event?'],
+ ['Silent clip','Could you hear barking in the doorway video?'],
+ ['Past outcome','What helped at the front door on December 13 in the evening?'],
+ ['Missing evidence','What time is dinner on vacation in July?']];
+let last='',focusEvent='',historyList=[],center='E30',offset=0;
+function make(tag,text,cls){
+ const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e;
+}
+function btn(text,fn){const e=make('button',text);e.type='button';e.onclick=fn;return e}
+function switchView(id){
+ for(const b of document.querySelectorAll('nav button')){
+   const yes=id===b.dataset.tab;b.setAttribute('aria-pressed',yes);$(b.dataset.tab).hidden=!yes;
+ }
+ if(id==='map'){draw(center);library()}
+ window.scrollTo(0,0);
+}
+for(const b of document.querySelectorAll('nav button')) b.onclick=()=>switchView(b.dataset.tab);
+function source(el,id){
+ const row=g.ids.get(id);
+ el.replaceChildren(make('b',id+' · '+row.kind),make('p',row.text),make('small',row.source+' / '+row.file));
+}
+function inspect(id){
+ source($('source'),id);
+ for(const b of $('path').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.id===id);
+ center=id;
+}
+function ask(text){
+ if(!text.trim())return;
+ last=text.trim();$('q').value='';
+ const runs=modes.map(mode=>g.ask(last,mode)),r=runs[2];
+ $('asked').textContent=last;$('asked').style.marginTop='14px';
+ $('answer').replaceChildren();
+ for (const bit of r.answer.split(/(\[[A-Z]\d+\])/)) {
+   const id=bit.slice(1,-1);
+   if(bit.startsWith('[')&&r.evidence.includes(id)) $('answer').append(btn(bit,()=>inspect(id)));
+   else $('answer').append(document.createTextNode(bit));
+ }
+ $('note').textContent=r.note;
+ $('meta').textContent=r.evidence.length+' cited records  ·  '+r.ms.toFixed(2)+' ms  ·  Local engine';
+ $('origin').textContent=[...new Set(r.evidence.map(id=>g.ids.get(id).source))].join(' + ')||'Insufficient evidence';
+ $('path').replaceChildren();$('source').replaceChildren();
+ let prev='';
+ for(const id of r.evidence){
+   const row=g.ids.get(id);
+   if(prev){
+     const dir=r.trace.some(([a,,b])=>a===prev&&b===id)?'→':'·';
+     $('path').append(make('i',dir));
+   }
+   const b=btn(id,()=>inspect(id));b.dataset.id=id;b.append(make('span',row.kind));$('path').append(b);prev=id;
+ }
+ if(r.evidence.length)inspect(r.evidence[0]);
+ else $('source').textContent='No supported answer. Try a routine, a specific event or one of the sample questions.';
+ focusEvent=r.evidence.find(id=>g.ids.get(id).kind==='event');
+ $('correction').hidden=!focusEvent||r.evidence.filter(id=>id.startsWith('E')).length>1;
+ $('correction').open=false;$('edit').value=focusEvent?g.ids.get('N'+focusEvent.slice(1))?.text||'':'';
+ $('trace').replaceChildren(make('p','Ranked neighbors · '+r.top.map(x=>x.id+' ('+x.score.toFixed(2)+')').join(', ')),make('p','Candidate IDs · '+(r.candidates.join(', ')||'none')));
+ for(const [a,edge,b] of r.trace) $('trace').append(make('p',a+' → '+edge+' → '+b));
+ $('comparison').replaceChildren();
+ runs.forEach((o,i)=>{
+   const block=make('article','');block.append(make('h3',labels[i]),make('p',o.answer),make('small',o.note));
+   $('comparison').append(block);
+ });
+ historyList=[last,...historyList.filter(x=>x!==last)].slice(0,6);
+ $('history').replaceChildren(...historyList.map(x=>btn(x,()=>ask(x))));
+ for(const [i,b] of [...$('suggestions').children].entries())b.setAttribute('aria-pressed',last===questions[i][1]);
+}
+for(const [label,q] of questions)$('suggestions').append(btn(label,()=>ask(q)));
+$('askform').onsubmit=e=>{e.preventDefault();ask($('q').value)};
+$('compare').onclick=()=>{$('comparison').hidden=!$('comparison').hidden;$('compare').textContent=$('comparison').hidden?'Show all three':'Hide comparison'};
+$('noteform').onsubmit=e=>{e.preventDefault();g.setNote(focusEvent,$('edit').value);ask(last)};
+$('remove').onclick=()=>{g.setNote(focusEvent,'');ask(last)};
+$('openMap').onclick=()=>switchView('map');
+function svg(tag,attrs,txt=''){
+ const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(attrs)) e.setAttribute(k,v);
+ e.textContent=txt;return e;
+}
+function draw(id,page=0){
+ if(!g.ids.has(id))id='E30';
+ center=id;offset=page;
+ const graph=$('network');graph.replaceChildren();
+ const links=[];
+ for(const [a,neighbors] of g.outgoing)for(const {to,edge} of neighbors)
+   if(a===id||to===id)links.push({id:a===id?to:a,edge});
+ const sub=links.slice(page,page+8), nodes=[{x:280,y:210,id}];
+ sub.forEach((obj,i)=>{
+   const ang=2*Math.PI*i/sub.length-Math.PI/2;
+   const x=280+208*Math.cos(ang),y=210+161*Math.sin(ang);
+   graph.append(svg('line',{x1:280,y1:210,x2:x,y2:y,stroke:'#99b9ae','stroke-width':2}));
+   graph.append(svg('text',{x:280+(x-280)*.55,y:210+(y-210)*.55,'text-anchor':'middle','font-size':13,fill:'#335a50',stroke:'#f9faf6','stroke-width':5,'paint-order':'stroke'},obj.edge));
+   nodes.push({id:obj.id,x,y});
+ });
+ nodes.forEach(({x,y,id},i)=>{
+   const group=svg('g',{role:'button',tabindex:0,'aria-label':id+' '+g.ids.get(id).kind});
+   group.append(svg('circle',{cx:x,cy:y,r:i?31:37,fill:i?'#ffda92':'#103d34'}));
+   for(const [dy,label,sz] of [[-1,id,17],[14,g.ids.get(id).kind,10]])
+     group.append(svg('text',{x,y:y+dy,'font-size':sz,'text-anchor':'middle',fill:i?'#103d34':'white'},label));
+   group.onclick=()=>draw(id);group.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();draw(id)}};graph.append(group);
+ });
+ $('pager').replaceChildren(make('small',links.length+' linked records'));
+ if(page>0)$('pager').append(btn('Previous',()=>draw(center,offset-8)));
+ if(links.length>page+8)$('pager').append(btn('More links',()=>draw(center,offset+8)));
+ source($('detail'),id);
+}
+function library(){
+ const term=$('search').value.toLowerCase();
+ const rows=[...g.ids.values()].filter(r=>(!$('type').value||r.kind===$('type').value)&&(r.id+' '+r.text).toLowerCase().includes(term));
+ $('records').replaceChildren(...rows.map(r=>btn(r.id+' · '+r.text,()=>draw(r.id))));
+ if(!rows.length)$('records').textContent='No matching records.';
+}
+for(const type of new Set([...data.rows.map(r=>r.kind),'note']))$('type').add(new Option(type,type));
+$('type').onchange=library;$('search').oninput=library;$('resetMap').onclick=()=>draw('E30');
+const suites=[['Development · 30',results,'Development set. The graph follows owner confirmations that may be absent from the five nearest vectors.'],
+ ['First stress run · 10',before,'Before fixes, the guarded engine missed two schedule paraphrases and returned a window sighting for a question about speed.'],
+ ['Stress retest · 10',stress,'After adding schedule synonyms and a measurement check, these same questions were rerun. This is a regression result.']];
+function lab(which){
+ const [title,report,note]=suites[which];$('labTitle').textContent=title;$('labNote').textContent=note+' Choose a question to run the current engine.';
+ [...$('sets').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===which));
+ $('scores').replaceChildren();
+ for(const [i,key] of modes.entries()){
+   const m=report.methods[key],box=make('article',''),bar=make('div','','bar'),fill=make('div','');
+   fill.style.width=(100*m.all[0]/m.all[1])+'%';bar.append(fill);
+   box.append(make('h3',labels[i]),make('span',m.all.join(' / '),'big'),bar,make('p','Multi-hop '+m.multi.join('/')+' · Refusals '+m.unknown.join('/')),make('p','Citation precision '+m.precision.join('/')+' · Recall '+m.recall.join('/')),make('small','Warm p95 · '+m.p95+' ms'));
+   $('scores').append(box);
+ }
+ $('cases').replaceChildren();
+ for(const c of report.cases){
+   const tr=make('tr',''),cell=make('td','');cell.append(btn(c.question,()=>{switchView('ask');ask(c.question);$('comparison').hidden=false;$('compare').textContent='Hide comparison'}));tr.append(cell);
+   for(const k of modes){const col=make('td',''),det=make('details','');det.style.cssText='border:0;margin:0';det.append(make('summary',c[k].ok?'Pass':'Miss'),make('p',c[k].answer));col.append(det);tr.append(col)}
+   $('cases').append(tr);
+ }
+}
+suites.forEach(([name],i)=>$('sets').append(btn(name,()=>lab(i))));
+switchView('ask');ask(questions[1][1]);lab(0);
+</script><script>
+(() => {
+ const steps=[
+  ['Ask MoMo','I built a local memory assistant for pet parents. It retrieves cited answers from 131 records, including a synthetic household log and separate Week 1 clip reviews.',()=>{switchView('ask');ask(questions[1][1])}],
+  ['Change the context','What helped in the morning? The graph links a door event to an outdoor break and a parent confirmation.',()=>ask(questions[0][1])],
+  ['Same door, different outcome','In the evening an outdoor walk helped. The answer cites the event, ticket, response and feedback. The log cannot prove intent.',()=>{ask(questions[1][1]);inspect('A30')}],
+  ['Inspect a relationship','Python turns records into 48-dimensional vectors. JavaScript follows the graph from E30 to its ticket T30. Select nodes to see their neighbors.',()=>{center='E30';switchView('map')}],
+  ['Check the confirmation','The response A30 links ticket T30 to feedback F30. This is a three-hop path from the original observation.',()=>draw('A30')],
+  ['Compare the pipelines','A top-five vector search misses the complete chain. The graph can also filter by time and follow typed links. Both methods use the same templates.',()=>{switchView('ask');ask('What worked the last time MoMo brought a ball?');$('comparison').hidden=false;$('compare').textContent='Hide comparison';$('comparison').scrollIntoView({block:'center'})}],
+  ['Check what the clip supports','A person reported barking. The clip has no audio. The assistant distinguishes what someone said from what the camera recorded.',()=>{$('comparison').hidden=true;$('compare').textContent='Show all three';ask(questions[3][1]);window.scrollTo(0,0)}],
+  ['Correct the record','This example correction overrides the event interpretation in this tab only. The old evidence remains available. The tour removes the example after this step.',()=>{g.setNote('E30','A family member had just arrived.');ask(questions[1][1]);inspect('N30')}],
+  ['Know when to stop','A routine dinner time cannot tell us what happened on vacation. The assistant declines when the record does not cover the question.',()=>{restore();ask(questions[5][1])}],
+  ['Measure the result','I used Codex to implement retrieval, write tests and trace failures. The guarded version passed 30 development questions. These are small, authored examples.',()=>{switchView('lab');lab(0)}],
+  ['Test unfamiliar wording','The first stress run scored 7 out of 10. Two schedule paraphrases failed. A speed question retrieved a sighting instead of declining.',()=>lab(1)],
+  ['Retest the same questions','Schedule aliases and a measurement check fixed those three cases. A blind test with new households would be the next step.',()=>lab(2)]
+ ];
+ const tour=$('tour'),start=$('startTour');
+ let timer,idx=0,saved='',paused=false;
+ function restore(){g.setNote('E30',saved)}
+ function end(){
+   clearTimeout(timer);restore();tour.hidden=true;start.hidden=false;document.body.style.paddingBottom='';
+   switchView('ask');ask(questions[1][1]);$('comparison').hidden=true;$('compare').textContent='Show all three';
+ }
+ function play(){
+   clearTimeout(timer);
+   if(idx>=steps.length){end();return}
+   const [title,caption,act]=steps[idx];
+   $('step').textContent=(idx+1)+' / '+steps.length+'   '+title;
+   $('caption').textContent=caption;act();
+   if(!paused)timer=setTimeout(()=>{idx++;play()},11000);
+ }
+ start.onclick=()=>{
+   saved=g.ids.get('N30')?.text||'';g.setNote('E30','');idx=0;paused=false;
+   $('pause').textContent='Pause';tour.hidden=false;start.hidden=true;
+   document.body.style.paddingBottom='185px';play();
+ };
+ $('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Resume':'Pause';if(paused)clearTimeout(timer);else play()};
+ $('next').onclick=()=>{idx++;play()};$('stop').onclick=end;
+})();
+</script>
+</body></html>

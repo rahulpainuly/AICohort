@@ -1,0 +1,92 @@
+[
+  {
+    "id": "B01",
+    "kind": "example",
+    "text": "MoMo is whining by the front door. Example label: wants outside.",
+    "source": "Week 1 example"
+  },
+  {
+    "id": "B02",
+    "kind": "example",
+    "text": "He keeps bringing me his leash. Example label: wants walk.",
+    "source": "Week 1 example"
+  },
+  {
+    "id": "B03",
+    "kind": "example",
+    "text": "MoMo is barking while I am on a video call. Example label: wants attention.",
+    "source": "Week 1 example"
+  },
+  {
+    "id": "B04",
+    "kind": "example",
+    "text": "He is pacing around the kitchen while we eat. Example label: interested in food.",
+    "source": "Week 1 example"
+  },
+  {
+    "id": "B05",
+    "kind": "example",
+    "text": "MoMo keeps nudging his empty water bowl. Example label: needs water.",
+    "source": "Week 1 example"
+  },
+  {
+    "id": "B06",
+    "kind": "example",
+    "text": "He is carrying a toy around and dropping it at my feet. Example label: wants play.",
+    "source": "Week 1 example"
+  },
+  {
+    "id": "B07",
+    "kind": "example",
+    "text": "MoMo is looking out the window and barking at people. Example label: reacting outside.",
+    "source": "Week 1 example"
+  },
+  {
+    "id": "B08",
+    "kind": "example",
+    "text": "He follows me from room to room. Example label: wants company.",
+    "source": "Week 1 example"
+  },
+  {
+    "id": "B09",
+    "kind": "example",
+    "text": "MoMo whines inside but seems calm when we are outside. Example label: unsettled indoors.",
+    "source": "Week 1 example"
+  },
+  {
+    "id": "B10",
+    "kind": "example",
+    "text": "He is barking at a new box in the living room. Example label: curious or wary.",
+    "source": "Week 1 example"
+  },
+  {
+    "id": "B11",
+    "kind": "example",
+    "text": "MoMo keeps scratching at the bedroom door. Example label: wants access or company.",
+    "source": "Week 1 example"
+  },
+  {
+    "id": "B12",
+    "kind": "example",
+    "text": "He is sniffing the same patch of grass for a long time. Example label: exploring scent.",
+    "source": "Week 1 example"
+  },
+  {
+    "id": "B13",
+    "kind": "example",
+    "text": "MoMo jumps when guests arrive. Example label: overexcited greeting.",
+    "source": "Week 1 example"
+  },
+  {
+    "id": "B14",
+    "kind": "example",
+    "text": "He is curled up in his bed and does not want to play. Example label: resting.",
+    "source": "Week 1 example"
+  },
+  {
+    "id": "B15",
+    "kind": "example",
+    "text": "MoMo keeps nudging my hand while I work. Example label: wants attention.",
+    "source": "Week 1 example"
+  }
+]

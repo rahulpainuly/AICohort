@@ -1,0 +1,31 @@
+id,time,location,observation,routine
+E01,2026-12-11T07:23,front door,waiting near the door before the morning outing,R1
+E02,2026-12-11T14:12,kitchen,nudging the water bowl,
+E03,2026-12-11T18:05,front door,waiting at the door in the evening,R4
+E04,2026-12-12T10:20,window,barking at a passing delivery van,
+E05,2026-12-12T15:01,living room,bringing a ball to a parent,R3
+E06,2026-12-12T18:56,kitchen,pacing near the food bowl before dinner,R5
+E07,2026-12-13T07:24,front door,waiting near the door before the morning outing,R1
+E08,2026-12-13T11:16,home office,nudging a hand during a call,
+E09,2026-12-13T18:06,front door,waiting at the door in the evening,R4
+E10,2026-12-14T14:10,kitchen,nudging the water bowl,
+E11,2026-12-14T15:02,living room,bringing a ball to a parent,R3
+E12,2026-12-14T21:12,front door,waiting near the door after the doorbell at night,
+E13,2026-12-15T10:19,window,barking at a passing delivery van,
+E14,2026-12-15T17:53,hallway,bringing the leash to a parent,R4
+E15,2026-12-15T18:55,kitchen,pacing near the food bowl before dinner,R5
+E16,2026-12-16T07:23,front door,waiting near the door before the morning outing,R1
+E17,2026-12-16T15:03,living room,bringing a ball to a parent,R3
+E18,2026-12-16T18:05,front door,waiting at the door in the evening,R4
+E19,2026-12-17T11:17,home office,nudging a hand during a call,
+E20,2026-12-17T14:10,kitchen,nudging the water bowl,
+E21,2026-12-17T18:56,kitchen,pacing near the food bowl before dinner,R5
+E22,2026-12-18T07:24,front door,waiting near the door before the morning outing,R1
+E23,2026-12-18T10:19,window,barking at a passing delivery van,
+E24,2026-12-18T21:14,front door,waiting near the door after the doorbell at night,
+E25,2026-12-19T11:13,home office,nudging a hand during a call,
+E26,2026-12-19T17:50,hallway,bringing the leash to a parent,R4
+E27,2026-12-19T18:04,front door,waiting at the door in the evening,R4
+E28,2026-12-20T07:25,front door,waiting near the door before the morning outing,R1
+E29,2026-12-20T15:05,living room,bringing a ball to a parent,R3
+E30,2026-12-20T18:02,front door,waiting at the door in the evening,R4

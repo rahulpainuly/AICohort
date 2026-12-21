@@ -1,0 +1,26 @@
+[
+  {
+    "id": "C1",
+    "kind": "clip",
+    "text": "The walking clip shows a Labrador moving left across the room. A dog was detected in nine of nine sampled frames. The position shifted 31% left.",
+    "source": "Week 1 sample review"
+  },
+  {
+    "id": "C2",
+    "kind": "clip",
+    "text": "In the doorway clip a dog stood up by a glass door. The owner reported barking. The video has no audio track, so barking could not be verified.",
+    "source": "Week 1 sample review"
+  },
+  {
+    "id": "C3",
+    "kind": "clip",
+    "text": "The resting clip shows a dog lying still. No movement ticket was issued.",
+    "source": "Week 1 sample review"
+  },
+  {
+    "id": "C4",
+    "kind": "clip",
+    "text": "The bowl clip shows a dog lowering its muzzle into a bowl. No movement ticket was issued.",
+    "source": "Week 1 sample review"
+  }
+]

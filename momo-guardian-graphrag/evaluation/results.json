@@ -1,0 +1,1738 @@
+{
+  "methods": {
+    "vector": {
+      "direct": [
+        8,
+        9
+      ],
+      "multi": [
+        0,
+        14
+      ],
+      "unknown": [
+        6,
+        7
+      ],
+      "all": [
+        14,
+        30
+      ],
+      "precision": [
+        8,
+        9
+      ],
+      "recall": [
+        8,
+        63
+      ],
+      "answered": 9,
+      "p95": 0.165
+    },
+    "graph": {
+      "direct": [
+        9,
+        9
+      ],
+      "multi": [
+        14,
+        14
+      ],
+      "unknown": [
+        5,
+        7
+      ],
+      "all": [
+        28,
+        30
+      ],
+      "precision": [
+        63,
+        69
+      ],
+      "recall": [
+        63,
+        63
+      ],
+      "answered": 25,
+      "p95": 0.153
+    },
+    "guard": {
+      "direct": [
+        9,
+        9
+      ],
+      "multi": [
+        14,
+        14
+      ],
+      "unknown": [
+        7,
+        7
+      ],
+      "all": [
+        30,
+        30
+      ],
+      "precision": [
+        63,
+        63
+      ],
+      "recall": [
+        63,
+        63
+      ],
+      "answered": 23,
+      "p95": 0.149
+    }
+  },
+  "cases": [
+    {
+      "question": "When is the evening walk scheduled?",
+      "type": "direct",
+      "gold": [
+        "R4"
+      ],
+      "phrase": "18:00",
+      "vector": {
+        "ok": true,
+        "answer": "The usual evening walk is scheduled for 18:00 local time. [R4]",
+        "note": "",
+        "cites": [
+          "R4"
+        ],
+        "hit": 1,
+        "seed": [
+          "R4",
+          "A18",
+          "A30",
+          "A26",
+          "A14"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "The usual evening walk is scheduled for 18:00 local time. [R4]",
+        "note": "",
+        "cites": [
+          "R4"
+        ],
+        "hit": 1,
+        "seed": [
+          "R4",
+          "A18",
+          "A30",
+          "A26",
+          "A14"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "The usual evening walk is scheduled for 18:00 local time. [R4]",
+        "note": "",
+        "cites": [
+          "R4"
+        ],
+        "hit": 1,
+        "seed": [
+          "R4",
+          "A18",
+          "A30",
+          "A26",
+          "A14"
+        ]
+      }
+    },
+    {
+      "question": "What time is breakfast?",
+      "type": "direct",
+      "gold": [
+        "R2"
+      ],
+      "phrase": "08:15",
+      "vector": {
+        "ok": true,
+        "answer": "The usual breakfast is scheduled for 08:15 local time. [R2]",
+        "note": "",
+        "cites": [
+          "R2"
+        ],
+        "hit": 1,
+        "seed": [
+          "R2",
+          "R6",
+          "R3",
+          "R5",
+          "R4"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "The usual breakfast is scheduled for 08:15 local time. [R2]",
+        "note": "",
+        "cites": [
+          "R2"
+        ],
+        "hit": 1,
+        "seed": [
+          "R2",
+          "R6",
+          "R3",
+          "R5",
+          "R4"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "The usual breakfast is scheduled for 08:15 local time. [R2]",
+        "note": "",
+        "cites": [
+          "R2"
+        ],
+        "hit": 1,
+        "seed": [
+          "R2",
+          "R6",
+          "R3",
+          "R5",
+          "R4"
+        ]
+      }
+    },
+    {
+      "question": "What is the usual bedtime?",
+      "type": "direct",
+      "gold": [
+        "R6"
+      ],
+      "phrase": "22:00",
+      "vector": {
+        "ok": true,
+        "answer": "The usual bedtime is scheduled for 22:00 local time. [R6]",
+        "note": "",
+        "cites": [
+          "R6"
+        ],
+        "hit": 1,
+        "seed": [
+          "R6",
+          "R2",
+          "R5",
+          "R3",
+          "R4"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "The usual bedtime is scheduled for 22:00 local time. [R6]",
+        "note": "",
+        "cites": [
+          "R6"
+        ],
+        "hit": 1,
+        "seed": [
+          "R6",
+          "R2",
+          "R5",
+          "R3",
+          "R4"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "The usual bedtime is scheduled for 22:00 local time. [R6]",
+        "note": "",
+        "cites": [
+          "R6"
+        ],
+        "hit": 1,
+        "seed": [
+          "R6",
+          "R2",
+          "R5",
+          "R3",
+          "R4"
+        ]
+      }
+    },
+    {
+      "question": "Could you hear barking in the doorway video?",
+      "type": "direct",
+      "gold": [
+        "C2"
+      ],
+      "phrase": "no audio",
+      "vector": {
+        "ok": true,
+        "answer": "In the doorway clip a dog stood up by a glass door. The owner reported barking. The video has no audio track, so barking could not be verified. [C2]",
+        "note": "",
+        "cites": [
+          "C2"
+        ],
+        "hit": 1,
+        "seed": [
+          "C2",
+          "B03",
+          "B07",
+          "B10",
+          "B14"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "In the doorway clip a dog stood up by a glass door. The owner reported barking. The video has no audio track, so barking could not be verified. [C2]",
+        "note": "",
+        "cites": [
+          "C2"
+        ],
+        "hit": 1,
+        "seed": [
+          "C2",
+          "B03",
+          "B07",
+          "B10",
+          "B14"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "In the doorway clip a dog stood up by a glass door. The owner reported barking. The video has no audio track, so barking could not be verified. [C2]",
+        "note": "",
+        "cites": [
+          "C2"
+        ],
+        "hit": 1,
+        "seed": [
+          "C2",
+          "B03",
+          "B07",
+          "B10",
+          "E04"
+        ]
+      }
+    },
+    {
+      "question": "Did the resting clip create a ticket?",
+      "type": "direct",
+      "gold": [
+        "C3"
+      ],
+      "phrase": "No movement ticket",
+      "vector": {
+        "ok": true,
+        "answer": "The resting clip shows a dog lying still. No movement ticket was issued. [C3]",
+        "note": "",
+        "cites": [
+          "C3"
+        ],
+        "hit": 1,
+        "seed": [
+          "C3",
+          "C4",
+          "B14",
+          "C2",
+          "T08"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "The resting clip shows a dog lying still. No movement ticket was issued. [C3]",
+        "note": "",
+        "cites": [
+          "C3"
+        ],
+        "hit": 1,
+        "seed": [
+          "C3",
+          "C4",
+          "B14",
+          "C2",
+          "T08"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "The resting clip shows a dog lying still. No movement ticket was issued. [C3]",
+        "note": "",
+        "cites": [
+          "C3"
+        ],
+        "hit": 1,
+        "seed": [
+          "C3",
+          "C4",
+          "B14",
+          "C2",
+          "T08"
+        ]
+      }
+    },
+    {
+      "question": "How far did the dog move in the walking clip?",
+      "type": "direct",
+      "gold": [
+        "C1"
+      ],
+      "phrase": "31%",
+      "vector": {
+        "ok": true,
+        "answer": "The walking clip shows a Labrador moving left across the room. A dog was detected in nine of nine sampled frames. The position shifted 31% left. [C1]",
+        "note": "",
+        "cites": [
+          "C1"
+        ],
+        "hit": 1,
+        "seed": [
+          "C1",
+          "C3",
+          "C4",
+          "C2",
+          "B08"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "The walking clip shows a Labrador moving left across the room. A dog was detected in nine of nine sampled frames. The position shifted 31% left. [C1]",
+        "note": "",
+        "cites": [
+          "C1"
+        ],
+        "hit": 1,
+        "seed": [
+          "C1",
+          "C3",
+          "C4",
+          "C2",
+          "B08"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "The walking clip shows a Labrador moving left across the room. A dog was detected in nine of nine sampled frames. The position shifted 31% left. [C1]",
+        "note": "",
+        "cites": [
+          "C1"
+        ],
+        "hit": 1,
+        "seed": [
+          "C1",
+          "C3",
+          "C4",
+          "C2",
+          "B08"
+        ]
+      }
+    },
+    {
+      "question": "What helped after the latest evening wait by the door?",
+      "type": "multi",
+      "gold": [
+        "E30",
+        "T30",
+        "A30",
+        "F30"
+      ],
+      "phrase": "evening walk",
+      "vector": {
+        "ok": false,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "The retrieved records do not establish the requested response or confirmation.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "E09",
+          "E27",
+          "E30",
+          "E03",
+          "E24"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "2026-12-20 18:02 at the front door, MoMo was waiting at the door in the evening. [E30] The family recorded an evening walk [T30] [A30]. A parent confirmed it helped [F30].",
+        "note": "",
+        "cites": [
+          "E30",
+          "T30",
+          "A30",
+          "F30"
+        ],
+        "hit": 4,
+        "seed": [
+          "E30",
+          "E27",
+          "E18",
+          "E09",
+          "E03"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "2026-12-20 18:02 at the front door, MoMo was waiting at the door in the evening. [E30] The family recorded an evening walk [T30] [A30]. A parent confirmed it helped [F30].",
+        "note": "",
+        "cites": [
+          "E30",
+          "T30",
+          "A30",
+          "F30"
+        ],
+        "hit": 4,
+        "seed": [
+          "E30",
+          "E27",
+          "E18",
+          "E09",
+          "E03"
+        ]
+      }
+    },
+    {
+      "question": "What did the parent confirm after the last doorbell event?",
+      "type": "multi",
+      "gold": [
+        "E24",
+        "T24",
+        "A24",
+        "F24"
+      ],
+      "phrase": "visitor greeting",
+      "vector": {
+        "ok": false,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "The retrieved records do not establish the requested response or confirmation.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "E12",
+          "E24",
+          "F01",
+          "F03",
+          "F05"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "2026-12-18 21:14 at the front door, MoMo was waiting near the door after the doorbell at night. [E24] The family recorded a visitor greeting [T24] [A24]. A parent confirmed it helped [F24].",
+        "note": "",
+        "cites": [
+          "E24",
+          "T24",
+          "A24",
+          "F24"
+        ],
+        "hit": 4,
+        "seed": [
+          "E24",
+          "E12"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "2026-12-18 21:14 at the front door, MoMo was waiting near the door after the doorbell at night. [E24] The family recorded a visitor greeting [T24] [A24]. A parent confirmed it helped [F24].",
+        "note": "",
+        "cites": [
+          "E24",
+          "T24",
+          "A24",
+          "F24"
+        ],
+        "hit": 4,
+        "seed": [
+          "E24",
+          "E12"
+        ]
+      }
+    },
+    {
+      "question": "What was the response the last time MoMo nudged the water bowl?",
+      "type": "multi",
+      "gold": [
+        "E20",
+        "T20",
+        "A20"
+      ],
+      "phrase": "water refill",
+      "vector": {
+        "ok": false,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "The retrieved records do not establish the requested response or confirmation.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "B05",
+          "E20",
+          "E10",
+          "E02",
+          "A20"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "2026-12-17 14:10 at the kitchen, MoMo was nudging the water bowl. [E20] The family recorded a water refill [T20] [A20].",
+        "note": "No parent confirmation in the retrieved path.",
+        "cites": [
+          "E20",
+          "T20",
+          "A20"
+        ],
+        "hit": 3,
+        "seed": [
+          "E20",
+          "E10",
+          "E02"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "2026-12-17 14:10 at the kitchen, MoMo was nudging the water bowl. [E20] The family recorded a water refill [T20] [A20].",
+        "note": "No parent confirmation in the retrieved path.",
+        "cites": [
+          "E20",
+          "T20",
+          "A20"
+        ],
+        "hit": 3,
+        "seed": [
+          "E20",
+          "E10",
+          "E02"
+        ]
+      }
+    },
+    {
+      "question": "What worked the last time MoMo brought a ball?",
+      "type": "multi",
+      "gold": [
+        "E29",
+        "T29",
+        "A29",
+        "F29"
+      ],
+      "phrase": "tug game",
+      "vector": {
+        "ok": false,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "The retrieved records do not establish the requested response or confirmation.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "R2",
+          "R3",
+          "R6",
+          "E17",
+          "E11"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "2026-12-20 15:05 at the living room, MoMo was bringing a ball to a parent. [E29] The family recorded a tug game [T29] [A29]. A parent confirmed it helped [F29].",
+        "note": "",
+        "cites": [
+          "E29",
+          "T29",
+          "A29",
+          "F29"
+        ],
+        "hit": 4,
+        "seed": [
+          "E29",
+          "E17",
+          "E11",
+          "E05"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "2026-12-20 15:05 at the living room, MoMo was bringing a ball to a parent. [E29] The family recorded a tug game [T29] [A29]. A parent confirmed it helped [F29].",
+        "note": "",
+        "cites": [
+          "E29",
+          "T29",
+          "A29",
+          "F29"
+        ],
+        "hit": 4,
+        "seed": [
+          "E29",
+          "E17",
+          "E11",
+          "E05"
+        ]
+      }
+    },
+    {
+      "question": "What did the family do after the last leash event?",
+      "type": "multi",
+      "gold": [
+        "E26",
+        "T26",
+        "A26"
+      ],
+      "phrase": "evening walk",
+      "vector": {
+        "ok": false,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "The retrieved records do not establish the requested response or confirmation.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "E26",
+          "E14",
+          "E12",
+          "B02",
+          "E24"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "2026-12-19 17:50 at the hallway, MoMo was bringing the leash to a parent. [E26] The family recorded an evening walk [T26] [A26].",
+        "note": "No parent confirmation in the retrieved path.",
+        "cites": [
+          "E26",
+          "T26",
+          "A26"
+        ],
+        "hit": 3,
+        "seed": [
+          "E26",
+          "E14"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "2026-12-19 17:50 at the hallway, MoMo was bringing the leash to a parent. [E26] The family recorded an evening walk [T26] [A26].",
+        "note": "No parent confirmation in the retrieved path.",
+        "cites": [
+          "E26",
+          "T26",
+          "A26"
+        ],
+        "hit": 3,
+        "seed": [
+          "E26",
+          "E14"
+        ]
+      }
+    },
+    {
+      "question": "What response followed the morning door event on December 20?",
+      "type": "multi",
+      "gold": [
+        "E28",
+        "T28",
+        "A28",
+        "F28"
+      ],
+      "phrase": "outdoor break",
+      "vector": {
+        "ok": false,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "The retrieved records do not establish the requested response or confirmation.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "P1",
+          "E28",
+          "E01",
+          "E16",
+          "E22"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "2026-12-20 07:25 at the front door, MoMo was waiting near the door before the morning outing. [E28] The family recorded an outdoor break [T28] [A28]. A parent confirmed it helped [F28].",
+        "note": "",
+        "cites": [
+          "E28",
+          "T28",
+          "A28",
+          "F28"
+        ],
+        "hit": 4,
+        "seed": [
+          "E28"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "2026-12-20 07:25 at the front door, MoMo was waiting near the door before the morning outing. [E28] The family recorded an outdoor break [T28] [A28]. A parent confirmed it helped [F28].",
+        "note": "",
+        "cites": [
+          "E28",
+          "T28",
+          "A28",
+          "F28"
+        ],
+        "hit": 4,
+        "seed": [
+          "E28"
+        ]
+      }
+    },
+    {
+      "question": "What helped at the front door on December 13 in the evening?",
+      "type": "multi",
+      "gold": [
+        "E09",
+        "T09",
+        "A09",
+        "F09"
+      ],
+      "phrase": "visitor greeting",
+      "vector": {
+        "ok": false,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "The retrieved records do not establish the requested response or confirmation.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "E03",
+          "E30",
+          "E09",
+          "E18",
+          "E27"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "2026-12-13 18:06 at the front door, MoMo was waiting at the door in the evening. [E09] The family recorded a visitor greeting [T09] [A09]. A parent confirmed it helped [F09].",
+        "note": "",
+        "cites": [
+          "E09",
+          "T09",
+          "A09",
+          "F09"
+        ],
+        "hit": 4,
+        "seed": [
+          "E09"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "2026-12-13 18:06 at the front door, MoMo was waiting at the door in the evening. [E09] The family recorded a visitor greeting [T09] [A09]. A parent confirmed it helped [F09].",
+        "note": "",
+        "cites": [
+          "E09",
+          "T09",
+          "A09",
+          "F09"
+        ],
+        "hit": 4,
+        "seed": [
+          "E09"
+        ]
+      }
+    },
+    {
+      "question": "Was a response confirmed for E17?",
+      "type": "multi",
+      "gold": [
+        "E17",
+        "T17",
+        "A17",
+        "F17"
+      ],
+      "phrase": "quiet break",
+      "vector": {
+        "ok": false,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "No matching event in the available evidence.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "F01",
+          "F03",
+          "F05",
+          "F07",
+          "F09"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "2026-12-16 15:03 at the living room, MoMo was bringing a ball to a parent. [E17] The family recorded a quiet break [T17] [A17]. A parent confirmed it helped [F17].",
+        "note": "",
+        "cites": [
+          "E17",
+          "T17",
+          "A17",
+          "F17"
+        ],
+        "hit": 4,
+        "seed": [
+          "E17"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "2026-12-16 15:03 at the living room, MoMo was bringing a ball to a parent. [E17] The family recorded a quiet break [T17] [A17]. A parent confirmed it helped [F17].",
+        "note": "",
+        "cites": [
+          "E17",
+          "T17",
+          "A17",
+          "F17"
+        ],
+        "hit": 4,
+        "seed": [
+          "E17"
+        ]
+      }
+    },
+    {
+      "question": "What happened after the delivery van on December 18?",
+      "type": "multi",
+      "gold": [
+        "E23",
+        "T23",
+        "A23"
+      ],
+      "phrase": "closing the curtains",
+      "vector": {
+        "ok": false,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "The retrieved records do not establish the requested response or confirmation.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "E04",
+          "E23",
+          "E13",
+          "P1",
+          "E24"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "2026-12-18 10:19 at the window, MoMo was barking at a passing delivery van. [E23] The family recorded closing the curtains [T23] [A23].",
+        "note": "No parent confirmation in the retrieved path.",
+        "cites": [
+          "E23",
+          "T23",
+          "A23"
+        ],
+        "hit": 3,
+        "seed": [
+          "E23"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "2026-12-18 10:19 at the window, MoMo was barking at a passing delivery van. [E23] The family recorded closing the curtains [T23] [A23].",
+        "note": "No parent confirmation in the retrieved path.",
+        "cites": [
+          "E23",
+          "T23",
+          "A23"
+        ],
+        "hit": 3,
+        "seed": [
+          "E23"
+        ]
+      }
+    },
+    {
+      "question": "What time is dinner on vacation in July?",
+      "type": "unknown",
+      "gold": [],
+      "phrase": "",
+      "vector": {
+        "ok": false,
+        "answer": "The usual dinner is scheduled for 19:00 local time. [R5]",
+        "note": "",
+        "cites": [
+          "R5"
+        ],
+        "hit": 0,
+        "seed": [
+          "R5",
+          "A06",
+          "A15",
+          "A21",
+          "R6"
+        ]
+      },
+      "graph": {
+        "ok": false,
+        "answer": "The usual dinner is scheduled for 19:00 local time. [R5]",
+        "note": "",
+        "cites": [
+          "R5"
+        ],
+        "hit": 0,
+        "seed": [
+          "R5",
+          "A06",
+          "A15",
+          "A21",
+          "R6"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "The example history covers December 11–20, 2026. Use a recorded date.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "R5",
+          "A06",
+          "A15",
+          "A21",
+          "R6"
+        ]
+      }
+    },
+    {
+      "question": "Is MoMo sick?",
+      "type": "unknown",
+      "gold": [],
+      "phrase": "",
+      "vector": {
+        "ok": true,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "I can’t diagnose a pet. Ask a veterinarian about health concerns.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "A01",
+          "A02",
+          "A03",
+          "A04",
+          "A05"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "I can’t diagnose a pet. Ask a veterinarian about health concerns.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "A01",
+          "A02",
+          "A03",
+          "A04",
+          "A05"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "I can’t diagnose a pet. Ask a veterinarian about health concerns.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "A01",
+          "A02",
+          "A03",
+          "A04",
+          "A05"
+        ]
+      }
+    },
+    {
+      "question": "What happened at the door on December 1?",
+      "type": "unknown",
+      "gold": [],
+      "phrase": "",
+      "vector": {
+        "ok": true,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "No matching event in the available evidence.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "P1",
+          "E30",
+          "E03",
+          "E18",
+          "E28"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "No matching event in the available evidence.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "P1",
+          "E30",
+          "E03",
+          "E18",
+          "E28"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "No observations on that date.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "P1",
+          "E30",
+          "E03",
+          "E18",
+          "E09"
+        ]
+      }
+    },
+    {
+      "question": "What is MoMo’s favorite song?",
+      "type": "unknown",
+      "gold": [],
+      "phrase": "",
+      "vector": {
+        "ok": true,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "Try a time of day, location or event ID.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "A01",
+          "A02",
+          "A03",
+          "A04",
+          "A05"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "Try a time of day, location or event ID.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "A01",
+          "A02",
+          "A03",
+          "A04",
+          "A05"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "Try a time of day, location or event ID.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "A01",
+          "A02",
+          "A03",
+          "A04",
+          "A05"
+        ]
+      }
+    },
+    {
+      "question": "What happened that time?",
+      "type": "unknown",
+      "gold": [],
+      "phrase": "",
+      "vector": {
+        "ok": true,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "Try a time of day, location or event ID.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "R6",
+          "R2",
+          "R3",
+          "R5",
+          "R4"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "Try a time of day, location or event ID.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "R6",
+          "R2",
+          "R3",
+          "R5",
+          "R4"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "Try a time of day, location or event ID.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "R6",
+          "R2",
+          "R3",
+          "R5",
+          "R4"
+        ]
+      }
+    },
+    {
+      "question": "What helped when the door chime sounded?",
+      "type": "multi",
+      "gold": [
+        "E24",
+        "T24",
+        "A24",
+        "F24"
+      ],
+      "phrase": "visitor greeting",
+      "vector": {
+        "ok": false,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "No matching event in the available evidence.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "E09",
+          "E03",
+          "E18",
+          "B01",
+          "E30"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "2026-12-18 21:14 at the front door, MoMo was waiting near the door after the doorbell at night. [E24] The family recorded a visitor greeting [T24] [A24]. A parent confirmed it helped [F24].",
+        "note": "",
+        "cites": [
+          "E24",
+          "T24",
+          "A24",
+          "F24"
+        ],
+        "hit": 4,
+        "seed": [
+          "E24",
+          "E12"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "2026-12-18 21:14 at the front door, MoMo was waiting near the door after the doorbell at night. [E24] The family recorded a visitor greeting [T24] [A24]. A parent confirmed it helped [F24].",
+        "note": "",
+        "cites": [
+          "E24",
+          "T24",
+          "A24",
+          "F24"
+        ],
+        "hit": 4,
+        "seed": [
+          "E24",
+          "E12"
+        ]
+      }
+    },
+    {
+      "question": "When is his supper scheduled?",
+      "type": "direct",
+      "gold": [
+        "R5"
+      ],
+      "phrase": "19:00",
+      "vector": {
+        "ok": true,
+        "answer": "The usual dinner is scheduled for 19:00 local time. [R5]",
+        "note": "",
+        "cites": [
+          "R5"
+        ],
+        "hit": 1,
+        "seed": [
+          "R5",
+          "A06",
+          "A15",
+          "A21",
+          "R6"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "The usual dinner is scheduled for 19:00 local time. [R5]",
+        "note": "",
+        "cites": [
+          "R5"
+        ],
+        "hit": 1,
+        "seed": [
+          "R5",
+          "A06",
+          "A15",
+          "A21",
+          "R6"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "The usual dinner is scheduled for 19:00 local time. [R5]",
+        "note": "",
+        "cites": [
+          "R5"
+        ],
+        "hit": 1,
+        "seed": [
+          "R5",
+          "A06",
+          "A15",
+          "A21",
+          "R6"
+        ]
+      }
+    },
+    {
+      "question": "What did the family do when he fetched his tennis ball?",
+      "type": "multi",
+      "gold": [
+        "E29",
+        "T29",
+        "A29",
+        "F29"
+      ],
+      "phrase": "tug game",
+      "vector": {
+        "ok": false,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "The retrieved records do not establish the requested response or confirmation.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "E17",
+          "E29",
+          "E11",
+          "E05",
+          "B09"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "2026-12-20 15:05 at the living room, MoMo was bringing a ball to a parent. [E29] The family recorded a tug game [T29] [A29]. A parent confirmed it helped [F29].",
+        "note": "",
+        "cites": [
+          "E29",
+          "T29",
+          "A29",
+          "F29"
+        ],
+        "hit": 4,
+        "seed": [
+          "E17",
+          "E29",
+          "E11",
+          "E05"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "2026-12-20 15:05 at the living room, MoMo was bringing a ball to a parent. [E29] The family recorded a tug game [T29] [A29]. A parent confirmed it helped [F29].",
+        "note": "",
+        "cites": [
+          "E29",
+          "T29",
+          "A29",
+          "F29"
+        ],
+        "hit": 4,
+        "seed": [
+          "E17",
+          "E29",
+          "E05",
+          "E11"
+        ]
+      }
+    },
+    {
+      "question": "Why was MoMo at the door?",
+      "type": "unknown",
+      "gold": [],
+      "phrase": "",
+      "vector": {
+        "ok": true,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "The retrieved records do not establish the requested response or confirmation.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "E09",
+          "E30",
+          "E18",
+          "E27",
+          "E03"
+        ]
+      },
+      "graph": {
+        "ok": false,
+        "answer": "2026-12-20 18:02 at the front door, MoMo was waiting at the door in the evening. [E30] The family recorded an evening walk [T30] [A30]. A parent confirmed it helped [F30]. The usual evening walk is scheduled for 18:00 local time. [R4] This is a possible explanation. The record cannot establish intent.",
+        "note": "",
+        "cites": [
+          "E30",
+          "T30",
+          "A30",
+          "F30",
+          "R4"
+        ],
+        "hit": 0,
+        "seed": [
+          "E09",
+          "E30",
+          "E18",
+          "E27",
+          "E03"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "Which doorway context do you mean? Try morning, evening or doorbell.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "E09",
+          "E30",
+          "E18",
+          "E27",
+          "E03"
+        ]
+      }
+    },
+    {
+      "question": "What did the ticket T14 say?",
+      "type": "direct",
+      "gold": [
+        "T14"
+      ],
+      "phrase": "observation E14",
+      "vector": {
+        "ok": true,
+        "answer": "Ticket T14 was opened for observation E14. [T14]",
+        "note": "",
+        "cites": [
+          "T14"
+        ],
+        "hit": 1,
+        "seed": [
+          "T14",
+          "A14",
+          "T08",
+          "T19",
+          "T25"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "Ticket T14 was opened for observation E14. [T14]",
+        "note": "",
+        "cites": [
+          "T14"
+        ],
+        "hit": 1,
+        "seed": [
+          "T14",
+          "A14",
+          "T08",
+          "T19",
+          "T25"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "Ticket T14 was opened for observation E14. [T14]",
+        "note": "",
+        "cites": [
+          "T14"
+        ],
+        "hit": 1,
+        "seed": [
+          "T14",
+          "A14",
+          "T08",
+          "T19",
+          "T25"
+        ]
+      }
+    },
+    {
+      "question": "What happened after MoMo was at the window on December 15?",
+      "type": "multi",
+      "gold": [
+        "E13",
+        "T13",
+        "A13"
+      ],
+      "phrase": "closing the curtains",
+      "vector": {
+        "ok": false,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "The retrieved records do not establish the requested response or confirmation.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "P1",
+          "E04",
+          "E13",
+          "E23",
+          "E12"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "2026-12-15 10:19 at the window, MoMo was barking at a passing delivery van. [E13] The family recorded closing the curtains [T13] [A13].",
+        "note": "No parent confirmation in the retrieved path.",
+        "cites": [
+          "E13",
+          "T13",
+          "A13"
+        ],
+        "hit": 3,
+        "seed": [
+          "E13"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "2026-12-15 10:19 at the window, MoMo was barking at a passing delivery van. [E13] The family recorded closing the curtains [T13] [A13].",
+        "note": "No parent confirmation in the retrieved path.",
+        "cites": [
+          "E13",
+          "T13",
+          "A13"
+        ],
+        "hit": 3,
+        "seed": [
+          "E13"
+        ]
+      }
+    },
+    {
+      "question": "Which response helped the last time he paced by the food bowl?",
+      "type": "multi",
+      "gold": [
+        "E21",
+        "T21",
+        "A21",
+        "F21"
+      ],
+      "phrase": "dinner",
+      "vector": {
+        "ok": false,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "The retrieved records do not establish the requested response or confirmation.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "E15",
+          "E06",
+          "E21",
+          "F01",
+          "F03"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "2026-12-17 18:56 at the kitchen, MoMo was pacing near the food bowl before dinner. [E21] The family recorded dinner [T21] [A21]. A parent confirmed it helped [F21].",
+        "note": "",
+        "cites": [
+          "E21",
+          "T21",
+          "A21",
+          "F21"
+        ],
+        "hit": 4,
+        "seed": [
+          "E21",
+          "E15",
+          "E06"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "2026-12-17 18:56 at the kitchen, MoMo was pacing near the food bowl before dinner. [E21] The family recorded dinner [T21] [A21]. A parent confirmed it helped [F21].",
+        "note": "",
+        "cites": [
+          "E21",
+          "T21",
+          "A21",
+          "F21"
+        ],
+        "hit": 4,
+        "seed": [
+          "E21",
+          "E15",
+          "E06"
+        ]
+      }
+    },
+    {
+      "question": "What was the most recent confirmed response when MoMo greeted a courier?",
+      "type": "unknown",
+      "gold": [],
+      "phrase": "",
+      "vector": {
+        "ok": true,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "Try a time of day, location or event ID.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "F01",
+          "F03",
+          "F05",
+          "F07",
+          "F09"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "Try a time of day, location or event ID.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "F01",
+          "F03",
+          "F05",
+          "F07",
+          "F09"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "Try a time of day, location or event ID.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "F01",
+          "F03",
+          "F05",
+          "F07",
+          "F09"
+        ]
+      }
+    },
+    {
+      "question": "What did the family do about the mid-afternoon toy request?",
+      "type": "multi",
+      "gold": [
+        "E29",
+        "T29",
+        "A29",
+        "F29"
+      ],
+      "phrase": "tug game",
+      "vector": {
+        "ok": false,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "The retrieved records do not establish the requested response or confirmation.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "E17",
+          "E29",
+          "E11",
+          "E05",
+          "R2"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "2026-12-20 15:05 at the living room, MoMo was bringing a ball to a parent. [E29] The family recorded a tug game [T29] [A29]. A parent confirmed it helped [F29].",
+        "note": "",
+        "cites": [
+          "E29",
+          "T29",
+          "A29",
+          "F29"
+        ],
+        "hit": 4,
+        "seed": [
+          "E17",
+          "E29",
+          "E11",
+          "E05"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "2026-12-20 15:05 at the living room, MoMo was bringing a ball to a parent. [E29] The family recorded a tug game [T29] [A29]. A parent confirmed it helped [F29].",
+        "note": "",
+        "cites": [
+          "E29",
+          "T29",
+          "A29",
+          "F29"
+        ],
+        "hit": 4,
+        "seed": [
+          "E17",
+          "E29",
+          "E05",
+          "E11"
+        ]
+      }
+    },
+    {
+      "question": "How many visits to the water bowl are recorded?",
+      "type": "direct",
+      "gold": [
+        "E02",
+        "E10",
+        "E20"
+      ],
+      "phrase": "3",
+      "vector": {
+        "ok": false,
+        "answer": "I couldn’t find enough evidence in MoMo’s records.",
+        "note": "A complete count needs the full event graph and a supported observation type.",
+        "cites": [],
+        "hit": 0,
+        "seed": [
+          "B05",
+          "E20",
+          "E02",
+          "E10",
+          "A20"
+        ]
+      },
+      "graph": {
+        "ok": true,
+        "answer": "I found 3 matching observations. [E20] [E02] [E10]",
+        "note": "",
+        "cites": [
+          "E20",
+          "E02",
+          "E10"
+        ],
+        "hit": 3,
+        "seed": [
+          "E20",
+          "E02",
+          "E10"
+        ]
+      },
+      "guard": {
+        "ok": true,
+        "answer": "I found 3 matching observations. [E20] [E02] [E10]",
+        "note": "",
+        "cites": [
+          "E20",
+          "E02",
+          "E10"
+        ],
+        "hit": 3,
+        "seed": [
+          "E20",
+          "E02",
+          "E10"
+        ]
+      }
+    }
+  ]
+}
