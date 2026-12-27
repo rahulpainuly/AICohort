@@ -14,6 +14,6 @@ Explore 131 records and 149 relationships, compare three retrieval pipelines and
 
 ## Week 2 reviewer links
 
-[Demo, walkthrough and write-up](https://rahulpainuly.github.io/AICohort/momo-guardian-graphrag/reviewer.html)
+All files below are available through this public GitHub repository. The offline app can be downloaded and opened locally. The video and PDF are separate reviewer files.
 
 [Project report PDF](./momo-guardian-graphrag/docs/MoMo-Guardian-Report.pdf) · [Captioned walkthrough video](./momo-guardian-graphrag/docs/MoMo-Guardian-Walkthrough.webm) · [Week 2 source](./momo-guardian-graphrag/)
