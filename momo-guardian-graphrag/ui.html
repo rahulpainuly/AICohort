@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src data:; form-action 'none'">
 <title>MoMo Guardian • Memory</title>
 <style>
 *{box-sizing:border-box}
@@ -45,11 +45,33 @@ textarea{width:100%;display:block;margin:10px 0}
 .chips button,.outline{background:white;border-color:var(--line);border-radius:22px;padding:7px 14px}
 .chips button:hover,.chips button[aria-pressed=true],.outline:hover{background:var(--mint);border-color:#7ab098}
 .badge{display:inline-block;background:#e5eee6;font-size:12px;font-weight:650;padding:5px 10px;border-radius:10px;color:var(--ink)}
-.flow{padding:20px 0;gap:4px;align-items:center}
-.flow button{background:#f0f5ef;padding:12px 9px;min-width:60px;display:grid;gap:3px;justify-items:center}
+.flow{padding:18px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:stretch}
+.flow button{background:#f0f5ef;padding:14px;min-width:0;display:grid;gap:6px;text-align:left;justify-items:start;border:1px solid var(--line)}
 .flow button[aria-pressed=true]{background:var(--gold)}
-.flow span{font-size:11px;color:#446159}
-.flow i{font-style:normal;color:#739182}
+.flow span{font-size:13px;color:#446159;font-weight:400}
+.flow i{display:none}
+.record-code{font-size:12px;font-weight:500;color:var(--gray)}
+.guide{margin:18px 0;background:#e8f1e8;border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+.guide p{margin-top:6px;font-size:14px}
+.key-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:10px}
+.key-grid strong{display:block}
+.key-grid p{font-size:14px}
+#source details,#detail details{font-size:13px}
+.activity-summary{display:flex;gap:24px;flex-wrap:wrap;margin:16px 0}
+.activity-summary strong{display:block;font:26px Georgia,serif}
+.hourly{display:grid;grid-template-columns:repeat(24,minmax(27px,1fr));min-width:760px;gap:3px;align-items:end;padding-top:8px}
+.hourly button{padding:4px 1px;border:1px solid transparent;border-radius:7px;font-size:11px;font-weight:500;display:grid;justify-items:center;gap:4px}
+.hourly button[aria-pressed=true]{border-color:#916021;background:#fff1d7}
+.bar-track{height:76px;display:flex;align-items:end;width:72%;border-bottom:1px solid #b8cdc2}
+.bar-fill{display:block;width:100%;background:#287462;border-radius:5px 5px 0 0;min-height:2px}
+#activityEvents{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+#activityEvents button{display:block;text-align:left;width:100%;margin-top:5px;background:var(--paper);font-weight:500}
+.activity-count{color:#244d40;min-height:17px}
+.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.video-grid .panel{margin:0}
+video{display:block;width:100%;aspect-ratio:16/10;background:#183c34;border-radius:12px;margin:14px 0;object-fit:contain}
+.video-grid article:focus-within{outline:2px solid #7ab098}
+@media(max-width:820px){.video-grid{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.key-grid{grid-template-columns:1fr}}
 #source,#detail{padding:16px;background:var(--paper);border-radius:14px;overflow-wrap:anywhere}
 #source p,#detail p{margin:7px 0;color:var(--ink)}
 summary{cursor:pointer;font-size:15px;font-weight:650;padding:12px 0}
@@ -83,43 +105,63 @@ footer{padding:18px 0 30px;border-top:1px solid var(--line);margin-top:22px}
 </style></head>
 <body>
 <header><div class="brand"><img alt="" src="MOMO_PHOTO">MoMo Guardian <span class="badge">2.0</span></div>
-<nav aria-label="Main"><button data-tab="ask">Ask MoMo</button><button data-tab="map">Memory graph</button><button data-tab="lab">RAG lab</button></nav>
+<nav aria-label="Main"><button data-tab="ask">Ask MoMo</button><button data-tab="map">Explore memories</button><button data-tab="lab">How well it works</button><button data-tab="videos">Watch videos</button></nav>
 <button class="outline" id="startTour">▶ Guided tour · 2m 12s</button></header>
 <main>
 <section id="ask">
 <div class="intro"><span class="tag">Personal memory &nbsp; / &nbsp; GraphRAG</span>
 <h1>Same door, different story.</h1>
-<p>Explore a synthetic household log from December 11–20, 2026. Select a moment to see which response helped.</p></div>
+<p>Find out what MoMo was doing, what the family tried, and whether it helped. Try a question below.</p>
+<p class="hint">Practice with a made-up household history from December 11–20, 2026, plus separate reviews of real sample clips.</p></div>
 <form id="askform"><input id="q" aria-label="Ask a question" placeholder="Ask about a routine, event or sample clip…" required maxlength="350" autocomplete="off"><button class="primary">Ask ↗</button></form>
 <div class="chips" id="suggestions"></div>
+<section class="panel" aria-labelledby="activityTitle">
+<div class="between"><div><span class="tag">Patterns in the practice history</span><h2 id="activityTitle">When was MoMo noticed?</h2></div>
+<label for="activityDate">Show observations <select id="activityDate"><option value="">All 10 days</option></select></label></div>
+<p class="hint">See which hours have saved observations. Select an hour to read what happened.</p>
+<div class="activity-summary" id="activitySummary" aria-live="polite"></div>
+<div class="scroll" tabindex="0" aria-label="Hourly observation chart. Scroll horizontally on small screens."><div class="hourly" id="activityChart" role="group" aria-label="Recorded observations by hour"></div></div>
+<p class="hint">Counts come from the made-up household log, in local time. An empty hour means no saved observation. This chart does not measure minutes of activity or sleep.</p>
+<details id="activityDetails"><summary>Read observations for the selected hour</summary><div id="activityEvents" aria-live="polite"></div></details>
+</section>
 <div class="grid"><div>
 <section class="panel dark" aria-live="polite"><div class="between"><span class="tag">Answer with evidence</span><small id="origin"></small></div>
 <h2 id="asked"></h2><div id="answer"></div><p id="note"></p><div id="meta"></div></section>
 <section class="panel">
-<div class="between"><h2>Compare retrieval</h2><button class="outline" id="compare">Show all three</button></div>
-<p class="hint">The same question runs through vector search, graph retrieval and graph retrieval with evidence checks.</p>
+<div class="between"><h2>Why use connected memories?</h2><button class="outline" id="compare">Compare answers</button></div>
+<p class="hint">Compare finding similar notes, following connected memories, and checking the evidence before answering.</p>
 <div id="comparison" hidden></div>
 </section>
 </div><div>
-<section class="panel"><div class="between"><h2>Follow the evidence</h2><button id="openMap">Open graph ↗</button></div>
-<p class="hint">Choose a record to read its source.</p>
+<section class="panel"><div class="between"><h2>How do we know?</h2><button id="openMap">Explore connections ↗</button></div>
+<p class="hint">Read the story from left to right, then down. Select a step or a highlighted label in the answer to learn more.</p>
 <div class="flow" id="path"></div><div id="source"></div>
+<details><summary>What do E28, T28, A28 and F28 mean?</summary>
+<p>These are labels that help us find the original notes. The letter tells you the kind of note. In this example, 28 connects the notes for the same moment.</p>
+<div class="key-grid">
+<div><strong>E28 · What MoMo did</strong><p>E means event. MoMo was waiting by the front door at 7.25 AM on December 20.</p></div>
+<div><strong>T28 · MoMo’s request</strong><p>T means ticket, a recorded request for the family to check that moment.</p></div>
+<div><strong>A28 · What the family did</strong><p>A means action. The family gave MoMo an outdoor break.</p></div>
+<div><strong>F28 · Did it help?</strong><p>F means feedback. A parent confirmed that the outdoor break helped.</p></div>
+</div><p class="hint">This is a made-up example for the demo. A past result helps explain the history. It cannot tell us exactly what MoMo is thinking.</p>
+</details>
 <details id="correction"><summary>Correct this event</summary>
 <form id="noteform"><label for="edit">Add your interpretation. It takes priority in this tab until you reload or remove it.</label>
 <textarea id="edit" maxlength="200" rows="2" placeholder="A family member arrived at the door."></textarea>
 <button class="primary">Save and ask again</button><button id="remove" type="button">Remove</button></form>
 </details>
-<details><summary>Retrieval details</summary><div id="trace"></div></details>
+<details><summary>Technical details for this answer</summary><div id="trace"></div></details>
 </section>
 <section class="panel"><h2>Recent questions</h2><div id="history"></div></section></div></div>
 </section>
 <section id="map" hidden>
-<div class="intro"><span class="tag">Knowledge graph</span><h1>MoMo’s memory</h1><p>131 indexed records and 149 connections. Select a node to explore its neighbors. Session corrections appear alongside the original events.</p></div>
-<div class="grid"><section class="panel"><div class="between"><h2>Connected records</h2><button id="resetMap" class="outline">Latest event</button></div>
+<div class="intro"><span class="tag">Explore memories</span><h1>How MoMo’s story connects</h1><p>Every circle is one note. Lines show how the notes connect. Select a circle to read it and see the next part of the story.</p>
+<div class="guide"><strong>Start with a moment, then follow what happened.</strong><p>What MoMo did → MoMo’s request → What the family did → Did it help?</p><p>131 notes and 149 connections. You can also find a note in the library. Changes you add last until this page is reloaded.</p></div></div>
+<div class="grid"><section class="panel"><div class="between"><h2>Connected memories</h2><button id="resetMap" class="outline">Back to latest moment</button></div>
 <svg id="network" viewBox="0 0 560 420" class="chart" aria-label="Interactive neighborhood graph"></svg>
 <div id="pager" class="between"></div><div id="detail"></div></section>
-<section class="panel"><h2>Source library</h2>
-<div class="row" style="margin:15px 0"><input id="search" aria-label="Search records" placeholder="Find text or ID" style="flex:1"><select id="type" aria-label="Record type"><option value="">All types</option></select></div>
+<section class="panel"><h2>Find a memory</h2><p class="hint">Search for a word like “door”, or a label like E28. Select a result to explore it.</p>
+<div class="row" style="margin:15px 0"><input id="search" aria-label="Search memories" placeholder="Search words or labels…" style="flex:1"><select id="type" aria-label="Kind of memory"><option value="">All kinds of notes</option></select></div>
 <div id="records"></div></section></div></section>
 <section id="lab" hidden><div class="intro"><span class="tag">Evaluation harness</span><h1>Where does the graph help?</h1>
 <p>Inspect each benchmark question and rerun it in Ask MoMo. These are recorded local results on a small, author-designed corpus.</p></div>
@@ -128,6 +170,24 @@ footer{padding:18px 0 30px;border-top:1px solid var(--line);margin-top:22px}
 <details><summary>How scoring works</summary><p>An answer passes when it includes every expected evidence ID and the target phrase. Unanswerable questions require abstention. Precision counts relevant final citations. Recall measures coverage of the required evidence. Latency measures the warm query engine in Node.js, excluding screen rendering. The graph can search typed fields across the corpus. The vector baseline has access to five neighbors. Results describe these specific pipelines.</p></details>
 <div class="scroll"><table><thead><tr><th>Question</th><th>Vector</th><th>Graph</th><th>Guarded</th></tr></thead><tbody id="cases"></tbody></table></div></section>
 </section>
+<section id="videos" hidden>
+<div class="intro"><span class="tag">Week 1 video library</span><h1>Watch the moment.</h1>
+<p>Press play, watch what the dog does, then open the related observation. All four clips are silent. Each clip has a saved review that MoMo can use as evidence.</p>
+<div class="guide"><strong>Video observations and the practice history are separate.</strong><p>These Week 1 sample clips do not show the made-up events E28 or E30. Playing a video does not run a new analysis or create a ticket.</p></div></div>
+<div class="video-grid">
+<article class="panel" id="clip-C1"><span class="badge">Silent sample clip · C1</span><h2>Walking across the room</h2>
+<video id="video-C1" controls playsinline preload="none" aria-label="Sample video of a dog walking across a room"><source src="VIDEO_C1" type="video/mp4">Your browser cannot play this video.</video>
+<p>The saved review describes a dog moving left across the room.</p><button class="outline" data-clip="C1">Read the observation ↗</button></article>
+<article class="panel" id="clip-C2"><span class="badge">Silent sample clip · C2</span><h2>Waiting by the door</h2>
+<video id="video-C2" controls playsinline preload="none" aria-label="Silent sample video of a dog by a glass door"><source src="VIDEO_C2" type="video/mp4">Your browser cannot play this video.</video>
+<p>The dog stands up by a glass door. The owner reported barking. This clip has no audio track, so we cannot hear or confirm the barking.</p><button class="outline" data-clip="C2">Read the observation ↗</button></article>
+<article class="panel" id="clip-C3"><span class="badge">Silent sample clip · C3</span><h2>Resting indoors</h2>
+<video id="video-C3" controls playsinline preload="none" aria-label="Sample video of a dog resting indoors"><source src="VIDEO_C3" type="video/mp4">Your browser cannot play this video.</video>
+<p>The saved review describes a dog lying still. The Week 1 review did not create a movement ticket.</p><button class="outline" data-clip="C3">Read the observation ↗</button></article>
+<article class="panel" id="clip-C4"><span class="badge">Silent sample clip · C4</span><h2>At the water bowl</h2>
+<video id="video-C4" controls playsinline preload="none" aria-label="Sample video of a dog lowering its muzzle into a bowl"><source src="VIDEO_C4" type="video/mp4">Your browser cannot play this video.</video>
+<p>The saved review describes a dog lowering its muzzle into a bowl. The Week 1 review did not create a movement ticket.</p><button class="outline" data-clip="C4">Read the observation ↗</button></article>
+</div></section>
 </main>
 <aside id="tour" class="panel" hidden><div class="between"><h3 id="step"></h3><div class="row">
 <button id="pause">Pause</button><button id="next">Next</button><button id="stop">End tour</button></div></div>
@@ -140,7 +200,19 @@ const stress=/*STRESS*/;
 const before=/*BEFORE*/;
 /*ENGINE*/
 const g=createGuardian(data), $=id=>document.getElementById(id);
-const modes=['vector','graph','guard'], labels=['Vector only','GraphRAG','Guarded GraphRAG'];
+const modes=['vector','graph','guard'], labels=['Find similar notes · Vector search','Follow connected memories · GraphRAG','Check the evidence · Guarded GraphRAG'];
+const kinds={event:['What MoMo did','An observation of what happened at a particular time.'],ticket:['MoMo’s request','A ticket is a recorded request to check on an observation.'],action:['What the family did','The response the family recorded for that request.'],feedback:['Did it help?','A parent’s confirmation about the response.'],routine:['Usual routine','The family’s usual schedule.'],clip:['Video observation','A saved review of a Week 1 sample video.'],example:['Behavior example','A labeled example from Week 1.'],profile:['About MoMo','Background for this demonstration household.'],note:['Your correction','An interpretation added in this browser tab.']};
+function kindLabel(row){return (kinds[row.kind]||[row.kind])[0]}
+function recordText(row){
+ if(row.kind==='event')return 'On '+row.time.slice(0,10)+ ' at '+row.time.slice(11,16)+', MoMo was '+row.observation+' at the '+row.location+'.';
+ if(row.kind==='ticket')return 'A request was recorded for the family to check what happened in '+row.event+'. Select the connected observation to read the moment.';
+ if(row.kind==='action')return 'The family tried '+row.outcome+'.';
+ if(row.kind==='feedback'){
+   const action=g.ids.get(row.action);
+   return 'A parent confirmed that '+(action?.outcome||'the recorded response')+' helped.';
+ }
+ return row.text;
+}
 const questions=[
  ['Morning','What helped at the door in the morning?'],
  ['Evening','What helped after the latest evening wait by the door?'],
@@ -157,13 +229,16 @@ function switchView(id){
  for(const b of document.querySelectorAll('nav button')){
    const yes=id===b.dataset.tab;b.setAttribute('aria-pressed',yes);$(b.dataset.tab).hidden=!yes;
  }
+ for(const clip of document.querySelectorAll('video'))if(id!=='videos'&&clip.pause)clip.pause();
  if(id==='map'){draw(center);library()}
  window.scrollTo(0,0);
 }
 for(const b of document.querySelectorAll('nav button')) b.onclick=()=>switchView(b.dataset.tab);
 function source(el,id){
  const row=g.ids.get(id);
- el.replaceChildren(make('b',id+' · '+row.kind),make('p',row.text),make('small',row.source+' / '+row.file));
+ const raw=make('details','');raw.append(make('summary','Original note and source'),make('p',row.text),make('small',row.source+' / '+row.file));
+ el.replaceChildren(make('b',kindLabel(row)),make('p',(kinds[row.kind]||['',''])[1]),make('p',recordText(row)),make('small','Note label '+id+' · '+(row.source==='Synthetic'?'Made-up practice history':row.source)),raw);
+ if(row.kind==='clip')el.append(btn('Watch this video ↗',()=>{switchView('videos');$('clip-'+id).scrollIntoView({block:'center'});}));
 }
 function inspect(id){
  source($('source'),id);
@@ -178,12 +253,14 @@ function ask(text){
  $('answer').replaceChildren();
  for (const bit of r.answer.split(/(\[[A-Z]\d+\])/)) {
    const id=bit.slice(1,-1);
-   if(bit.startsWith('[')&&r.evidence.includes(id)) $('answer').append(btn(bit,()=>inspect(id)));
+   if(bit.startsWith('[')&&r.evidence.includes(id)){
+     const b=btn(kindLabel(g.ids.get(id))+' · '+id,()=>inspect(id));b.title='Read the original note '+id;$('answer').append(b);
+   }
    else $('answer').append(document.createTextNode(bit));
  }
  $('note').textContent=r.note;
- $('meta').textContent=r.evidence.length+' cited records  ·  '+r.ms.toFixed(2)+' ms  ·  Local engine';
- $('origin').textContent=[...new Set(r.evidence.map(id=>g.ids.get(id).source))].join(' + ')||'Insufficient evidence';
+ $('meta').textContent='Based on '+r.evidence.length+' linked notes · Select a highlighted label to read the evidence';
+ $('origin').textContent=[...new Set(r.evidence.map(id=>g.ids.get(id).source==='Synthetic'?'Practice history':g.ids.get(id).source))].join(' + ')||'Not enough evidence';
  $('path').replaceChildren();$('source').replaceChildren();
  let prev='';
  for(const id of r.evidence){
@@ -192,7 +269,7 @@ function ask(text){
      const dir=r.trace.some(([a,,b])=>a===prev&&b===id)?'→':'·';
      $('path').append(make('i',dir));
    }
-   const b=btn(id,()=>inspect(id));b.dataset.id=id;b.append(make('span',row.kind));$('path').append(b);prev=id;
+   const b=btn(kindLabel(row),()=>inspect(id));b.dataset.id=id;b.append(make('span',(kinds[row.kind]||['',''])[1]),make('small',id+' · Read note'));$('path').append(b);prev=id;
  }
  if(r.evidence.length)inspect(r.evidence[0]);
  else $('source').textContent='No supported answer. Try a routine, a specific event or one of the sample questions.';
@@ -212,7 +289,7 @@ function ask(text){
 }
 for(const [label,q] of questions)$('suggestions').append(btn(label,()=>ask(q)));
 $('askform').onsubmit=e=>{e.preventDefault();ask($('q').value)};
-$('compare').onclick=()=>{$('comparison').hidden=!$('comparison').hidden;$('compare').textContent=$('comparison').hidden?'Show all three':'Hide comparison'};
+$('compare').onclick=()=>{$('comparison').hidden=!$('comparison').hidden;$('compare').textContent=$('comparison').hidden?'Compare answers':'Hide comparison'};
 $('noteform').onsubmit=e=>{e.preventDefault();g.setNote(focusEvent,$('edit').value);ask(last)};
 $('remove').onclick=()=>{g.setNote(focusEvent,'');ask(last)};
 $('openMap').onclick=()=>switchView('map');
@@ -233,13 +310,14 @@ function draw(id,page=0){
    const ang=2*Math.PI*i/sub.length-Math.PI/2;
    const x=280+208*Math.cos(ang),y=210+161*Math.sin(ang);
    graph.append(svg('line',{x1:280,y1:210,x2:x,y2:y,stroke:'#99b9ae','stroke-width':2}));
-   graph.append(svg('text',{x:280+(x-280)*.55,y:210+(y-210)*.55,'text-anchor':'middle','font-size':13,fill:'#335a50',stroke:'#f9faf6','stroke-width':5,'paint-order':'stroke'},obj.edge));
+   graph.append(svg('text',{x:280+(x-280)*.55,y:210+(y-210)*.55,'text-anchor':'middle','font-size':13,fill:'#335a50',stroke:'#f9faf6','stroke-width':5,'paint-order':'stroke'},({opened:'led to',response:'family tried',confirmed:'parent checked',observed:'noticed',sample:'video',schedule:'usual time',routine:'routine',example:'example'})[obj.edge]||obj.edge));
    nodes.push({id:obj.id,x,y});
  });
  nodes.forEach(({x,y,id},i)=>{
-   const group=svg('g',{role:'button',tabindex:0,'aria-label':id+' '+g.ids.get(id).kind});
-   group.append(svg('circle',{cx:x,cy:y,r:i?31:37,fill:i?'#ffda92':'#103d34'}));
-   for(const [dy,label,sz] of [[-1,id,17],[14,g.ids.get(id).kind,10]])
+   const group=svg('g',{role:'button',tabindex:0,'aria-label':kindLabel(g.ids.get(id))+' · '+id});
+   group.append(svg('circle',{cx:x,cy:y,r:i?50:56,fill:i?'#ffda92':'#103d34'}));
+   const short={event:['MoMo’s','moment'],ticket:['MoMo’s','request'],action:['Family’s','response'],feedback:['Did it','help?'],routine:['Usual','routine'],clip:['Video','review'],note:['Your','correction'],profile:['About','MoMo'],example:['Behavior','example']}[g.ids.get(id).kind]||['Saved','note'];
+   for(const [dy,label,sz] of [[-10,short[0],13],[7,short[1],13],[26,id,11]])
      group.append(svg('text',{x,y:y+dy,'font-size':sz,'text-anchor':'middle',fill:i?'#103d34':'white'},label));
    group.onclick=()=>draw(id);group.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();draw(id)}};graph.append(group);
  });
@@ -251,11 +329,40 @@ function draw(id,page=0){
 function library(){
  const term=$('search').value.toLowerCase();
  const rows=[...g.ids.values()].filter(r=>(!$('type').value||r.kind===$('type').value)&&(r.id+' '+r.text).toLowerCase().includes(term));
- $('records').replaceChildren(...rows.map(r=>btn(r.id+' · '+r.text,()=>draw(r.id))));
+ $('records').replaceChildren(...rows.map(r=>btn(kindLabel(r)+' · '+r.id+' — '+recordText(r),()=>draw(r.id))));
  if(!rows.length)$('records').textContent='No matching records.';
 }
-for(const type of new Set([...data.rows.map(r=>r.kind),'note']))$('type').add(new Option(type,type));
+for(const type of new Set([...data.rows.map(r=>r.kind),'note']))$('type').add(new Option(kindLabel({kind:type}),type));
 $('type').onchange=library;$('search').oninput=library;$('resetMap').onclick=()=>draw('E30');
+for(const b of document.querySelectorAll('[data-clip]'))b.onclick=()=>{center=b.dataset.clip;switchView('map');};
+function hourLabel(hour){return (hour%12||12)+(hour<12?' AM':' PM')}
+const activityRows=data.rows.filter(row=>row.kind==='event');
+const activityDates=[...new Set(activityRows.map(row=>row.time.slice(0,10)))].sort().reverse();
+for(const day of activityDates)$('activityDate').add(new Option(day,day));
+function activity(selectedHour){
+ $('activityDetails').open=selectedHour!==undefined;
+ const day=$('activityDate').value;
+ const rows=activityRows.filter(row=>!day||row.time.startsWith(day));
+ const counts=Array.from({length:24},(_,hour)=>rows.filter(row=>Number(row.time.slice(11,13))===hour).length);
+ const peak=Math.max(...counts,0),peaks=counts.map((n,h)=>n===peak&&n>0?hourLabel(h):'').filter(Boolean);
+ if(selectedHour===undefined)selectedHour=peak?counts.indexOf(peak):0;
+ $('activitySummary').replaceChildren();
+ for(const [value,label] of [[rows.length,'saved observations'],[peaks.join(', ')||'No entries','hour'+(peaks.length>1?'s':'')+' with the most entries']]){
+   const block=make('div','');block.append(make('strong',String(value)),make('small',label));$('activitySummary').append(block);
+ }
+ $('activityChart').replaceChildren();
+ counts.forEach((count,hour)=>{
+   const bar=btn('',()=>activity(hour));bar.setAttribute('aria-pressed',hour===selectedHour);
+   bar.setAttribute('aria-label',hourLabel(hour)+' to '+hourLabel((hour+1)%24)+', '+count+' saved observation'+(count===1?'':'s'));
+   const track=make('span','','bar-track'),fill=make('span','','bar-fill');fill.style.height=(peak?76*count/peak:0)+'px';track.append(fill);
+   bar.append(make('span',count?String(count):'','activity-count'),track,make('span',hourLabel(hour)));$('activityChart').append(bar);
+ });
+ const entries=rows.filter(row=>Number(row.time.slice(11,13))===selectedHour);
+ $('activityEvents').replaceChildren(make('h3',hourLabel(selectedHour)+' to '+hourLabel((selectedHour+1)%24)+' · '+entries.length+' saved observation'+(entries.length===1?'':'s')));
+ for(const row of entries)$('activityEvents').append(btn(recordText(row)+' View the memory ↗',()=>{center=row.id;switchView('map');}));
+ if(!entries.length)$('activityEvents').append(make('p','No observations were saved for this hour. Try another hour or date.'));
+}
+$('activityDate').onchange=()=>activity();activity();
 const suites=[['Development · 30',results,'Development set. The graph follows owner confirmations that may be absent from the five nearest vectors.'],
  ['First stress run · 10',before,'Before fixes, the guarded engine missed two schedule paraphrases and returned a window sighting for a question about speed.'],
  ['Stress retest · 10',stress,'After adding schedule synonyms and a measurement check, these same questions were rerun. This is a regression result.']];
@@ -284,10 +391,10 @@ switchView('ask');ask(questions[1][1]);lab(0);
   ['Ask MoMo','I built a local memory assistant for pet parents. It retrieves cited answers from 131 records, including a synthetic household log and separate Week 1 clip reviews.',()=>{switchView('ask');ask(questions[1][1])}],
   ['Change the context','What helped in the morning? The graph links a door event to an outdoor break and a parent confirmation.',()=>ask(questions[0][1])],
   ['Same door, different outcome','In the evening an outdoor walk helped. The answer cites the event, ticket, response and feedback. The log cannot prove intent.',()=>{ask(questions[1][1]);inspect('A30')}],
-  ['Inspect a relationship','Python turns records into 48-dimensional vectors. JavaScript follows the graph from E30 to its ticket T30. Select nodes to see their neighbors.',()=>{center='E30';switchView('map')}],
-  ['Check the confirmation','The response A30 links ticket T30 to feedback F30. This is a three-hop path from the original observation.',()=>draw('A30')],
+  ['Inspect a relationship','Python turns records into 48-dimensional vectors. JavaScript follows the graph from what MoMo did to a request for the family. Select a circle to read the next part of the story.',()=>{center='E30';switchView('map')}],
+  ['Check the confirmation','The family response links a request to a parent’s confirmation. Follow the notes to check what happened and whether it helped.',()=>draw('A30')],
   ['Compare the pipelines','A top-five vector search misses the complete chain. The graph can also filter by time and follow typed links. Both methods use the same templates.',()=>{switchView('ask');ask('What worked the last time MoMo brought a ball?');$('comparison').hidden=false;$('compare').textContent='Hide comparison';$('comparison').scrollIntoView({block:'center'})}],
-  ['Check what the clip supports','A person reported barking. The clip has no audio. The assistant distinguishes what someone said from what the camera recorded.',()=>{$('comparison').hidden=true;$('compare').textContent='Show all three';ask(questions[3][1]);window.scrollTo(0,0)}],
+  ['Check what the clip supports','A person reported barking. The clip has no audio. The assistant distinguishes what someone said from what the camera recorded.',()=>{$('comparison').hidden=true;$('compare').textContent='Compare answers';ask(questions[3][1]);window.scrollTo(0,0)}],
   ['Correct the record','This example correction overrides the event interpretation in this tab only. The old evidence remains available. The tour removes the example after this step.',()=>{g.setNote('E30','A family member had just arrived.');ask(questions[1][1]);inspect('N30')}],
   ['Know when to stop','A routine dinner time cannot tell us what happened on vacation. The assistant declines when the record does not cover the question.',()=>{restore();ask(questions[5][1])}],
   ['Measure the result','I used Codex to implement retrieval, write tests and trace failures. The guarded version passed 30 development questions. These are small, authored examples.',()=>{switchView('lab');lab(0)}],
@@ -299,7 +406,7 @@ switchView('ask');ask(questions[1][1]);lab(0);
  function restore(){g.setNote('E30',saved)}
  function end(){
    clearTimeout(timer);restore();tour.hidden=true;start.hidden=false;document.body.style.paddingBottom='';
-   switchView('ask');ask(questions[1][1]);$('comparison').hidden=true;$('compare').textContent='Show all three';
+   switchView('ask');ask(questions[1][1]);$('comparison').hidden=true;$('compare').textContent='Compare answers';
  }
  function play(){
    clearTimeout(timer);

@@ -9,10 +9,14 @@ Week 2 of The Gen Academy. This is a bring-your-own-use-case adaptation of Proje
 Download [MoMo-Guardian-2.html](MoMo-Guardian-2.html) and open the saved file in a desktop browser with JavaScript enabled. GitHub displays the source. The downloaded HTML includes the full index and runs offline without credentials. Select **Guided tour** for the 132-second walkthrough.
 
 - Select **Morning**, **Evening** and **Doorbell** to compare three histories.
-- Click **A30**, then **Open graph**. Follow the connection to **F30**.
+- On **Ask MoMo**, explore **When was MoMo noticed?** Filter the hourly observation chart by date and select a bar to open its evidence. Counts describe the synthetic event log and do not measure active minutes or sleep.
+- Read the [user guide](docs/MoMo-Guardian-Guide.html) for every tab, the E28 evidence chain and the hourly chart. An [editable copy](docs/MoMo-Guardian-Guide.docx) and [PDF](docs/MoMo-Guardian-Guide.pdf) are included.
+- Select **What the family did**, then **Explore connections**. Follow the connection to **Did it help?** The original A30 and F30 labels remain available for checking sources.
+- Open **Watch videos** to play four silent Week 1 clips offline. Select **Read the observation** to see the saved review, or **Watch this video** from a video observation. The clips are separate from the synthetic event history.
+- Expand **What do E28, T28, A28 and F28 mean?** for a plain-language example of the four evidence steps.
 - Expand **Correct this event**. Add a note, ask again, then remove the note. Corrections apply only in this tab. Reload to reset.
 - Try “Could you hear barking in the doorway video?” The owner report and silent video are distinct sources.
-- In **RAG lab**, compare the first stress run with the retest. Click a question to run it on the current engine.
+- In **How well it works**, compare the first stress run with the retest. Click a question to run it on the current engine.
 
 [Project and evaluation report](docs/MoMo-Guardian-Report.pdf) · [Editable report](docs/MoMo-Guardian-Report.docx) · [30 questions](evaluation/questions.json) · [Stress test](evaluation/stress.json)
 
@@ -32,7 +36,7 @@ flowchart LR
     Note[Session correction] --> Links
 ```
 
-Python and NumPy build the 131-node, 149-edge snapshot. The corpus contains 112 synthetic household records, 15 Week 1 labeled examples and four human-reviewed clip summaries. Week 1 provides the portrait and the sample context. No video, audio, cloud service or ticket database is needed.
+Python and NumPy build the 131-node, 149-edge snapshot. The corpus contains 112 synthetic household records, 15 Week 1 labeled examples and four human-reviewed clip summaries. Week 1 provides the portrait and the sample context. The standalone HTML embeds all four sample videos. No cloud service or ticket database is needed. Playing a clip does not run new analysis or automatically create tickets.
 
 The shared JavaScript engine uses TF-IDF and truncated SVD, typed links and deterministic generation. The guarded path combines 65% latent cosine similarity and 35% word overlap, checks the requested date and validates links. Session corrections supersede the earlier interpretation for the affected event. Free-form language outside the supported patterns may be missed. No medical advice or intent detection is provided.
 

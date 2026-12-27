@@ -66,7 +66,10 @@ def bundle():
     for marker,name in [('INDEX','index.json'),('ENGINE','engine.js'),('RESULTS','evaluation/results.json'),('STRESS','evaluation/stress-results.json'),('BEFORE','evaluation/before-fixes.json')]:
         page=page.replace('/*'+marker+'*/',(ROOT/name).read_text().replace('</script>',r'<\/script>'))
     photo=base64.b64encode((ROOT/'assets/momo.jpg').read_bytes()).decode()
-    (ROOT/'MoMo-Guardian-2.html').write_text(page.replace('MOMO_PHOTO',photo),encoding='utf8')
+    for key, filename in [('C1','dog_walking_indoor.mp4'),('C2','dog_waiting_at_door.mp4'),('C3','dog_resting_indoor.mp4'),('C4','dog_drinking_water.mp4')]:
+        video=base64.b64encode((ROOT/'assets/videos'/filename).read_bytes()).decode()
+        page=page.replace('VIDEO_'+key,'data:video/mp4;base64,'+video)
+    (ROOT/'MoMo-Guardian-2.html').write_text(page.replace('MOMO_PHOTO','data:image/jpeg;base64,'+photo),encoding='utf8')
 
 
 if __name__=='__main__':
